@@ -71,7 +71,9 @@ marked, and ask for corrections.
 
 ### 4. Show the draft, then write it
 
-Show the whole list in the chat and ask for a yes. Once the user agrees:
+Show the whole list in the chat and ask for a yes. A yes to the draft also confirms the assumptions you marked in it,
+so remove the markers and write them as decided. *Open questions* is only for what the user still has to find out.
+Once the user agrees:
 
 1. Write `DEFINITION_OF_DONE.md` in the project root using the template below, in the language the project's other
    documents use.
@@ -137,7 +139,9 @@ If a changed criterion was already checked, uncheck it until it is verified agai
    deploy, publish, pay, or touch production data to verify something; ask the user instead.
 2. Report one line per criterion: **met**, **not met**, or **needs you** (a human decision, or something you cannot
    reach), each with its evidence.
-3. Tick boxes that are met, and untick any that no longer hold. Change nothing else in the file.
+3. Make the boxes match the report. The *Check* decides: tick every criterion that passes it today, even if it passes
+   by luck or later work might break it (say so in the report; the next check will catch it), and untick any that no
+   longer hold. Change nothing else in the file. Count the boxes for the total.
 4. Finish with the verdict: done, or what is left, with the most important item first. If only *needs you* items
    remain, list exactly what the user has to do.
 
