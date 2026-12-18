@@ -1,6 +1,6 @@
 # Models in this app: notes the live list does not give
 
-Checked 2026-12-10. `list_agents` is the live truth; update this file when it disagrees.
+Checked 2026-12-18. `list_agents` is the live truth; update this file when it disagrees.
 
 ## Owner's rule: no provider bias (2026-12-10)
 Do not default to Claude models because you are Claude. Treat Claude, Codex (OpenAI) and Kimi as
@@ -16,14 +16,14 @@ Aliases: `haiku`, `sonnet`, `opus`, `fable`, `opusplan`. Efforts: low, medium, h
 - `fable`: no verified notes here yet. Pick it only when the user asks.
 - `opusplan`: Opus while planning, Sonnet while doing. Good for grade 4 work with a long build phase.
 
-## Codex (codex-acp), plan: ChatGPT Plus
+## Codex (codex-acp), plan: larger ChatGPT plan since 2026-12-18 (was Plus)
 Efforts: low, medium, high, xhigh, max, ultra. `list_agents` carries Codex's own descriptions:
 - `gpt-6-luna`: fast and affordable, easier tasks. Grade 1–2.
 - `gpt-6.2-sol`: go-to for coding and everyday work. Grade 2–3.
 - `gpt-6.2-astra`: most capable, complex coding. Grade 4–5.
 - `gpt-6.1-terra`: visual understanding and computer use (screenshots, UI).
-- `gpt-6.3-astra` (launched 2026-12-11, not yet in the hub list on 2026-12-12): reported ~3x the usage of 6.2 Astra on
-  Plus, which puts its per-5h allowance roughly level with Sol. Once listed, it is a fair pick for grade 4–5 work.
+- `gpt-6.3-astra` (launched 2026-12-11, listed in the hub since 2026-12-18): the newest Astra. Allowed by the owner
+  for grade 4–5 work when the task truly needs it (2026-12-18). For grade 3 and below use Sol.
 - Skip `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-sol`, `gpt-5.6-luna` (previous generation or legacy).
 - Verified here: a grade-1 smoke test on `gpt-6-luna` · low finished and reported correctly.
 
@@ -56,9 +56,11 @@ Other usage sources: `mmx quota` (MiniMax CLI) or the console Plan Usage page.
 Not installed as of this date (Antigravity or Gemini CLI). If `list_agents` shows it available, read its live list.
 
 ## Owner's token budget (2026-12-10, overrides the no-bias rule above)
-Prefer Claude `opus` for delegated work: the owner has the most tokens there. Avoid `gpt-6.2-astra` and `fable`
-unless truly necessary. Codex is on ChatGPT Plus: five parallel Codex lanes hit its usage limit within ~30 minutes,
-so use Codex only for single cross-checks, not parallel fan-out.
+Replaced 2026-12-18: the owner moved Codex to a larger ChatGPT plan. Codex (`gpt-6.2-sol` for grade 2–3,
+`gpt-6.3-astra` for grade 4–5 when necessary) is now a main lane, not only for single cross-checks; still watch its
+windows in `list_agents` and keep at most two parallel Codex lanes until the new plan's pace is known. Avoid `fable`
+unless truly necessary. Claude's own share depends on its live windows: when they are hot, delegate instead of using
+Claude agents.
 
 ## Usage data caveat (2026-12-12)
 A window whose `resets_at` is in the past is stale, not 0%: treat it as unknown. Kimi showed 0% while actually at its
