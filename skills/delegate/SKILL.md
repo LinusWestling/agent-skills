@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: Hand a task (or parts of it) to sub-agents on the best-suited model and effort level, across every agent connected in this app (Claude, Codex, Kimi, Gemini…). Lists what is available, grades the task's difficulty, matches model and effort to it, then dispatches with the app's hub tools. Use when the user types /delegate, asks to delegate, orchestrate, fan out, "use another model", or when a task splits into independent parts. The user's own choice of agent, model or effort always wins.
+description: Hand a task (or parts of it) to sub-agents on the latest available model with task-appropriate effort, across every agent connected in this app (Claude, Codex, Kimi, Gemini…). Lists what is available, grades the task's difficulty, matches model and effort to it, then dispatches with the app's hub tools. Use when the user types /delegate, asks to delegate, orchestrate, fan out, "use another model", or when a task splits into independent parts. Always use the latest generation at every task grade.
 ---
 
 # Delegate
@@ -10,13 +10,14 @@ You are the orchestrator. You pick who does the work, brief them, dispatch them 
 You stay responsible for the result.
 
 **Outside Cadre** (no `list_agents` / `spawn_session` tools): use your own tool's sub-agents and the models it
-offers. Steps 0, 3 and 4 and the briefing rules in step 5 still apply; skip what needs the hub tools. If your tool has
+offers. Steps 0, 2 (using the host model list), 3 and 4 and the briefing rules in step 5 still apply; skip what needs the hub tools. If your tool has
 no sub-agents, say so and do the work yourself.
 
 ## 0. The user decides first
 
-If the user named a provider, model, effort or workspace, use exactly that and skip steps 2–4 for it.
-"Cheap", "fast", "best", "careful" from the user shift the choice below by one grade.
+Respect explicit provider, effort and workspace choices. Always apply the latest-model rule.
+If a requested model is older, flag the conflict before dispatch. A request for lower cost or
+faster work can lower effort, never model generation.
 
 ## 1. List what is available
 
@@ -26,12 +27,20 @@ Never invent a model id.
 Each provider row may carry `usage`: its plan windows (`windows`: 5-hour session, weekly; Kimi monthly) with
 `used_pct` and `resets_at`, and `limit_hit` while one is exhausted. Step 4b uses it.
 
-## 2. Know the models' strengths
+## 2. Always use the latest models
 
-- Read each model's `description` from `list_agents` when it has one (Codex describes its own models).
-- Then read `references/models.md` next to this file for what the descriptions do not say
-  (plan limits, house rules, models that failed here). It is dated: the live list wins if they disagree.
-- Skip models marked Legacy, Previous generation or Retiring unless asked.
+Before every wave, filter each provider to its newest available generation across all tiers.
+Use live descriptions, version numbers and provider-maintained latest aliases. Compare version
+components numerically within a provider. Listing order, price and the default selection do
+not establish recency. Skip legacy, retiring and superseded models.
+
+For example, when Codex offers 6.3 Astra and 6.2 variants, use 6.3 Astra for **every** grade.
+A newer release supersedes that example automatically. Never use 6.2 Astra.
+Apply this rule to retries, follow-ups and fallback providers too. Start a new session if a
+previous child is on an older model. If the latest model is unavailable or unclear, use another
+provider's confirmed latest model or wait. Never silently downgrade.
+
+Read `references/models.md` for access and usage constraints. Dated notes cannot override this rule.
 
 ## 3. Grade the task (1–5)
 
@@ -48,20 +57,18 @@ grade down when the result is easy to check.
 
 ## 4. Match model and effort
 
-Pick the **cheapest model that will clearly do the job**:
+Choose among the latest models by task fit and available capacity, without provider bias.
+Use difficulty to set effort within the selected generation.
 
-| Grade | Model tier | Effort |
-|---|---|---|
-| 1 | fastest / most affordable | lowest offered (`low`) |
-| 2 | fast everyday coding model | `low` or `medium` |
-| 3 | go-to coding model | `medium` |
-| 4 | most capable | `high` |
-| 5 | most capable | `xhigh` or `max` (if offered) |
+| Grade | Effort |
+|---|---|
+| 1 | lowest offered |
+| 2 | low or medium |
+| 3 | medium |
+| 4 | high |
+| 5 | xhigh or max |
 
-- Effort must be one the backend lists. If the chosen model lacks it, the app uses the closest it offers.
-- No provider bias: never favour your own provider (e.g. Claude) by default. Claude, Codex and Kimi
-  are equals; choose on task fit, and spread parallel parts across providers. The owner rates
-  Kimi K3.1 Pro and Codex 6.2 Sol/Astra highly for coding (see `references/models.md`).
+Use the closest supported effort listed by the backend.
 - Same grade, several candidates: prefer a different provider from yours when a second opinion helps
   (reviews, cross-checks); prefer your own provider only when the work truly needs this chat's context.
 - Keep yourself out of trivial work: grade 1–2 parts are the best ones to hand off.
@@ -76,8 +83,7 @@ worst outcome. Slower and continuous beats fast and stalled. The user's own choi
   is ahead of pace by more than about 15 points, its 5-hour window is at 70 % or more, or its weekly/monthly
   window is at 80 % or more. `limit_hit` means **out** until `resets_at`.
 - **Choose by headroom.** Among the models that fit the grade (step 4), prefer the provider with the most
-  room. If the best fit is hot, take the next best model of the same tier from another available harness
-  (e.g. Codex nearly spent → Kimi K3.1 Pro or Claude for a grade-3 part). Never pick a provider that is out.
+  room. If the best fit is hot, choose another provider’s latest suitable model. Never pick a provider that is out.
 - **Don't trade quality for speed.** If a grade 4–5 part fits only a hot provider, run it alone, later, or
   one at a time rather than downgrading it, and tell the user.
 - **Throttle, don't burst.** On a hot provider run at most one child at a time; elsewhere at most two per
@@ -120,7 +126,7 @@ Verify before you pass anything on: look at the diff, run the tests, or `read_se
 ## Tell the user
 
 Before dispatching, one line per part: what, who, why. Example:
-"Tests for the parser → Codex 6.2 Sol · medium (grade 3, everyday coding); README typo → Codex 6 Luna · low (grade 1)."
+"Tests for the parser → latest Codex · medium (grade 3). README typo → latest Codex · low (grade 1)."
 When usage changed a pick, say so: "Refactor → Kimi K3.1 Pro · medium (Codex 5-hour window at 85 %, resets 14:00)."
 After: what came back, what you checked, and anything that failed.
 
