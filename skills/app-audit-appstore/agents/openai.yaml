@@ -1,4 +1,4 @@
 interface:
   display_name: "app-audit-appStore"
-  short_description: "Audit iOS and Android apps against live store guidance"
-  default_prompt: "Use $app-audit-appstore to recommend which platform and topics to audit first, then audit the app using current Apple or Google sources."
+  short_description: "Growth audit of iOS and Android apps: ASO and downloads, conversion, retention, monetization"
+  default_prompt: "Use $app-audit-appstore to walk the app's first-session and returning-user journeys, check store presence and ASO, find the biggest distribution, conversion, retention and monetization losses, and return a ranked backlog of concrete changes with evidence and metrics."
