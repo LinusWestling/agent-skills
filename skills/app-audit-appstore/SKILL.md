@@ -5,13 +5,23 @@ description: Audit an iOS App Store or Android Google Play app against live Appl
 
 # app-audit-appStore
 
+## Understand the app
+
+Use a low-cost sub-agent for read-only discovery when available and permitted. Otherwise do the brief
+exploration yourself. If a delegation skill is active, let it handle model selection and scheduling.
+
+Summarize what available project files, listings, release history and analytics establish about the app.
+
+- Who uses the app, its category, the problem it solves and the main journey to first value.
+- Maturity, upcoming releases, business model, pricing and known friction or measurement gaps.
+- Platforms, OS versions, devices, markets, existing integrations and adopted platform features.
+
+Connect these facts to the user's goal and explain how they affect audit priorities. Flag assumptions.
+Ask only for missing details that would change the first pass. On resume, refresh only what changed.
+
 ## Recommend a plan first
 
-Inspect the available app, listings, repository and analytics. Identify the user's goal, upcoming releases,
-platforms, markets, core user journeys and business model. Use what is available and flag assumptions.
-Ask only for missing details that would change the first pass. Respect any requested platform or topic limits.
-For a full audit, cover all six topics on every supported platform.
-
+Respect requested limits. For a full audit, cover all six topics on every supported platform.
 Lead with **the first platform, the topics in pass one, the reason and the remaining sequence**.
 For a planning request, stop after the plan. For an audit, carry out the requested scope in the proposed order.
 A batch boundary is a checkpoint. Keep going when the user requested the full audit and resources allow.
@@ -26,11 +36,9 @@ A batch boundary is a checkpoint. Keep going when the user requested the full au
   readily inspectable evidence. Name the topics and explain the choice. Reduce the count if a topic would
   otherwise get only a superficial check.
 - **Separate sessions.** For distinct native implementations, many markets, user roles or payment models,
-  propose separate sessions by platform and then journey. Recommend parallel sub-agents for independent
-  evidence gathering when useful and permitted. Keep dependent work sequential. Give each reviewer a platform,
-  build, market, topics, source starting points and the reporting format below. If delegation is unavailable
-  or unauthorized, use the same assignments as sequential passes. One reviewer verifies citations, reconciles
-  conflicting findings and merges shared fixes while retaining platform differences.
+  recommend splitting sessions by platform, then journey. Give each session the app profile, build,
+  market and assigned topics. Run independent investigations in parallel when permitted. Keep dependent
+  work sequential. The lead combines evidence and links, preserves platform differences and owns the audit note.
 
 For example, a small two-store app might take three topics per pass on the first platform, then repeat on the
 second. Start with conversion, onboarding and retention, then cover monetization, distribution and features.
@@ -68,7 +76,13 @@ Use these questions to guide the investigation on **each** platform. Derive crit
 | Conversion | Does the store promise match the first session? Separate listing view to install, install to activation and trial to paid. Locate the largest evidenced loss. |
 | Monetization | Trace applicable paid, subscription or ad experiences. Check offer clarity, failed or interrupted transactions, restored access and cancellation where relevant. |
 | Distribution | Compare release configuration, listing, disclosures, review access, device coverage and rollout plan with current channel and market requirements. |
-| Recommended features | Find current platform recommendations and releases that solve an observed user problem. Check eligibility, device reach, fallback, implementation cost and measurable benefit. Explain when none justify adoption. |
+| Recommended features | Which current platform recommendations fit a real user need? Check existing adoption, device reach and fallback behavior. |
+
+For recommended features, reuse the news check for a short opportunity scan. A low-cost sub-agent with
+web access can do this when available and permitted. Use the app profile to shortlist up to three relevant
+new capabilities, store tools or developer programs per platform. For each, link the announcement, check
+availability and eligibility, and weigh likely benefit against effort. Say whether you recommend it and
+why. Leave adoption to the user. If nothing fits, say so briefly.
 
 Use an inspected screen, reproducible flow, code path, console setting or metric for each app claim. Distinguish
 implementation from shipped behavior. For rates, state numerator, denominator, cohort and window. Avoid comparing
@@ -83,6 +97,12 @@ incompatible store metrics. Missing data calls for a verification step. Never in
   relevant dates, why it matters, a proposed change and a reproducible check or success metric.
 - Summarize relevant changes from the news check and link the announcements. If none surfaced, state the
   scope searched. Include the sources checked for areas with no findings.
-- End each unfinished pass with a copyable next-session brief covering the next platform and topics, app
-  context, evidence locations, links and dates, open questions and remaining coverage. Recheck live sources
-  when resuming. Finish the full audit with the highest-priority actions and how to verify them.
+
+For multi-pass audits, keep one working note in the audited project, normally `docs/app-audit.md`. Use a
+fresh filename if that path contains unrelated work or a previous summary. In read-only sessions, provide
+the same note in chat. After each pass, update the profile, coverage, findings, evidence locations, dated
+links, open questions and next assignment. On resume, read the note and recheck relevant live sources.
+
+When the requested scope is complete, condense this audit's working notes in place into a short dated
+summary. Keep scope, coverage, key recommendations, supporting evidence and links, verification steps and
+unresolved gaps. Remove interim handoffs and repetition. Preserve user edits and earlier audit summaries.
