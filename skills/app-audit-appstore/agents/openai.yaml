@@ -1,0 +1,4 @@
+interface:
+  display_name: "app-audit-appStore"
+  short_description: "Audit iOS and Android apps against live store guidance"
+  default_prompt: "Use $app-audit-appstore to recommend which platform and topics to audit first, then audit the app using current Apple or Google sources."
