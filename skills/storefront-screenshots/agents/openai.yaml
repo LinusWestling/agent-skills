@@ -1,0 +1,4 @@
+interface:
+  display_name: "Storefront Screenshots"
+  short_description: "Plan and render Warm depth store screenshots"
+  default_prompt: "Use $storefront-screenshots to choose a search intent, storyboard the opening three frames and render Warm depth screenshots from my app captures."

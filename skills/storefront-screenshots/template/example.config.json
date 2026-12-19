@@ -1,0 +1,67 @@
+{
+  "_doc": "Illustrative pet records app. Replace captures, icon, listing, access disclosures and crop coordinates with verified inputs. See references/rendering.md.",
+  "app": {
+    "name": "Paw Notes",
+    "subtitle": "Pet health records",
+    "icon": "icon.png",
+    "searchTerm": "pet health records",
+    "iap": false
+  },
+  "brand": {
+    "accent": "#1A7F70",
+    "_second": "optional second hex for the dusk ground's hue"
+  },
+  "motif": {
+    "_doc": "Giant icon shape behind the phone. Plain SVG shapes (no fill attributes) in the given viewBox; paint 'fill' or 'stroke' (+ strokeWidth). Or { \"png\": \"icon.png\" } for a luminance mask of the icon art. Optional size (x frame width), x, y (fractions), rotate.",
+    "viewBox": "3 3 18 18",
+    "svg": "<circle cx=\"6.3\" cy=\"10.6\" r=\"1.9\"/><circle cx=\"9.9\" cy=\"6.6\" r=\"2\"/><circle cx=\"14.1\" cy=\"6.6\" r=\"2\"/><circle cx=\"17.7\" cy=\"10.6\" r=\"1.9\"/><path d=\"M12 12.4c-3 0-5.6 2.7-5.6 5 0 1.8 1.5 2.4 2.9 2.1.9-.2 1.7-.5 2.7-.5s1.8.3 2.7.5c1.4.3 2.9-.3 2.9-2.1 0-2.3-2.6-5-5.6-5z\"/>"
+  },
+  "out": "./out",
+  "sizes": [
+    "iphone69"
+  ],
+  "frames": [
+    {
+      "screenshot": "captures/pet-profile.light.png",
+      "headline": "One card for <em>vet visits</em>",
+      "sub": "Find allergies, vaccine dates and your pet’s chip number.",
+      "ground": "brand",
+      "tilt": "left",
+      "lift": {
+        "crop": [
+          50,
+          901,
+          1106,
+          1050
+        ],
+        "radius": 48,
+        "dx": 28,
+        "z": 110
+      }
+    },
+    {
+      "screenshot": "captures/health-report.light.png",
+      "headline": "Share a <em>health report</em>",
+      "sub": "Give the vet a copy of your pet’s history.",
+      "ground": "paper",
+      "tilt": "right"
+    },
+    {
+      "screenshot": "captures/home-records.light.png",
+      "headline": "Track doses <em>at home</em>",
+      "sub": "See today’s medicines and mark each dose as given.",
+      "ground": "deep",
+      "tilt": "left",
+      "lift": {
+        "crop": [
+          50,
+          1510,
+          1106,
+          738
+        ],
+        "radius": 48,
+        "dx": 28
+      }
+    }
+  ]
+}
