@@ -186,10 +186,12 @@ function frameHtml(fr, i, sizeKey) {
   const g = GROUNDS[fr.ground || AUTO_GROUNDS[i % AUTO_GROUNDS.length]];
   if (!g) throw new Error(`frame ${i + 1}: unknown ground "${fr.ground}" (have: ${Object.keys(GROUNDS).join(', ')})`);
   const tilt = fr.tilt || (i % 2 ? 'right' : 'left');
-  const rot = TILTS[size.kind][tilt];
-  const d = device({ src: fileUrl(shotPath), img, sw: (fr.deviceScale || 1) * L.sw, kind: size.kind, dark: fr.darkDevice ?? g.dark ?? false, island: sizeKey !== 'play' && (fr.island ?? cfg.island ?? true) });
-  const left = (L.w - d.W) / 2 + (fr.dx || 0) * u;
+  const rot = tilt === 'straight' ? 'rotateZ(0deg)' : TILTS[size.kind][tilt];
+  if (!rot) throw new Error(`frame ${i + 1}: unknown tilt "${tilt}"`);
   const top = L.top + (fr.dy || 0) * u;
+  const scale = fr.deviceScale ?? (tilt === 'straight' ? 0.94 : 1);
+  const d = device({ src: fileUrl(shotPath), img, sw: scale * L.sw, kind: size.kind, dark: fr.darkDevice ?? g.dark ?? false, island: sizeKey !== 'play' && (fr.island ?? cfg.island ?? true) });
+  const left = (L.w - d.W) / 2 + (fr.dx || 0) * u;
   const persp = 1700 * u;
 
   // Lifted element: a crop of the same screenshot, placed exactly over its spot on the screen, then pushed towards the
@@ -221,11 +223,24 @@ function frameHtml(fr, i, sizeKey) {
     return `<img src="${fileUrl(res(s.src))}" alt="" style="position:absolute;z-index:12;left:${(s.x ?? 300) * u}px;top:${(s.y ?? 150) * u}px;width:${sz}px;height:${sz}px;transform:rotate(${s.rotate ?? 0}deg);filter:drop-shadow(0 ${10 * u}px ${14 * u}px rgba(20,14,10,.28))">`;
   }).join('');
 
+  let subject = `<div class="stage" style="perspective:${persp}px"><div class="floor" style="left:${left + 20 * u}px;top:${top + d.H - 40 * u}px;width:${d.W - 40 * u}px;height:${70 * u}px;background:${g.floor};filter:blur(${26 * u}px)"></div>
+<div class="rig" style="left:${left}px;top:${top}px;width:${d.W}px;height:${d.H}px;transform:${rot}">${d.html}</div></div>`;
+  if (fr.closeup) {
+    if (lift) throw new Error(`frame ${i + 1}: remove device lifts when using closeup`);
+    const { x = 50, y = 50, zoom = 1 } = fr.closeup;
+    if (![x, y, zoom].every(Number.isFinite) || x < 0 || x > 100 || y < 0 || y > 100 || zoom < 1 || top >= L.h) {
+      throw new Error(`frame ${i + 1}: closeup needs x/y from 0 to 100, zoom >= 1 and visible space`);
+    }
+    const height = L.h - top;
+    const factor = Math.max(L.w / img.w, height / img.h) * zoom;
+    const w = img.w * factor, h = img.h * factor;
+    subject = `<div class="detail" style="position:absolute;overflow:hidden;top:${top}px;width:${L.w}px;height:${height}px"><img alt="" src="${fileUrl(shotPath)}" style="position:absolute;width:${w}px;height:${h}px;left:${(L.w - w) * x / 100}px;top:${(height - h) * y / 100}px"></div>`;
+  }
+
   const h1 = (fr.headlineSize || 38) * u, p = 17.5 * u;
   return `<div class="fr" style="width:${L.w}px;height:${L.h}px;--em:${g.em};--sub:${g.sub};color:${g.ink}"><div class="bg" style="background:${g.bg}"></div><div class="grain" data-tile="${Math.round(128 * u)}"></div>${motifHtml(g, L, tilt, fr.motif)}
-<div class="cap" style="left:${32 * u}px;right:${30 * u}px;top:${L.capTop}px"><h1 style="font-size:${h1}px;line-height:1.06;letter-spacing:${-0.6 * u}px">${fr.headline}</h1>${fr.sub ? `<p style="font-size:${p}px;line-height:1.36;margin-top:${14 * u}px;max-width:${340 * u * (L.tablet ? 1.6 : 1)}px">${fr.sub}</p>` : ''}</div>
-<div class="stage" style="perspective:${persp}px"><div class="floor" style="left:${left + 20 * u}px;top:${top + d.H - 40 * u}px;width:${d.W - 40 * u}px;height:${70 * u}px;background:${g.floor};filter:blur(${26 * u}px)"></div>
-<div class="rig" style="left:${left}px;top:${top}px;width:${d.W}px;height:${d.H}px;transform:${rot}">${d.html}</div></div>${lifts}${stickers}</div>`;
+<div class="cap" style="left:${32 * u}px;right:${30 * u}px;top:${L.capTop}px"><h1 style="font-size:${h1}px;line-height:1.06;letter-spacing:${-0.6 * u}px">${fr.headline ?? ''}</h1>${fr.sub ? `<p style="font-size:${p}px;line-height:1.36;margin-top:${14 * u}px;max-width:${340 * u * (L.tablet ? 1.6 : 1)}px">${fr.sub}</p>` : ''}</div>
+${subject}${lifts}${stickers}</div>`;
 }
 
 // ------------------------------------------------------------------ App Store search-result preview (frames 1-3)
@@ -285,11 +300,10 @@ async function launchChrome() {
         await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
         const cap = document.querySelector('.cap');
         if (!cap) return;
-        const title = cap.querySelector('h1');
-        const lines = Math.round(title.offsetHeight / parseFloat(getComputedStyle(title).lineHeight));
-        if (lines > 3 || cap.scrollWidth > cap.clientWidth) return 'shorten headline or sub-line (caption overflow)';
-        if (cap.getBoundingClientRect().bottom > document.querySelector('.dev').getBoundingClientRect().top)
-          return 'caption reaches device, shorten copy or increase dy';
+        if (!cap.textContent.trim()) return;
+        if (cap.scrollWidth > cap.clientWidth) return 'shorten headline or sub-line (caption overflow)';
+        if (cap.getBoundingClientRect().bottom > document.querySelector('.dev, .detail').getBoundingClientRect().top)
+          return 'caption reaches image, shorten copy or increase dy';
       })()`, awaitPromise: true, returnByValue: true }, 30000);
       if (check.exceptionDetails) throw new Error(check.exceptionDetails.exception?.description || 'image decode or layout check failed');
       if (check.result.value) throw new Error(check.result.value);
@@ -306,14 +320,13 @@ if (!frames.length) { console.error('config has no frames'); process.exit(1); }
 const only = opt('--only') ? new Set(opt('--only').split(',').map((n) => +n - 1)) : null;
 const sizes = opt('--size') ? [opt('--size')] : cfg.sizes || ['iphone69'];
 for (const s of sizes) if (!SIZES[s]) { console.error(`unknown size ${s} (have ${Object.keys(SIZES).join(', ')})`); process.exit(1); }
-const slug = (fr, i) => fr.name || `${String(i + 1).padStart(2, '0')}-${fr.headline.replace(/<[^>]+>/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32)}`;
+const slug = (fr, i) => fr.name || `${String(i + 1).padStart(2, '0')}-${(fr.headline || 'screen').replace(/<[^>]+>/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32)}`;
 
 const jobs = [];
 for (const sizeKey of sizes) {
   const size = SIZES[sizeKey];
   frames.forEach((fr, i) => {
     if (only && !only.has(i)) return;
-    if (!fr.headline?.trim()) throw new Error(`frame ${i + 1}: missing headline`);
     if (/[/\\]/.test(fr.name)) throw new Error('frame name must be a filename without directories');
     const html = path.join(OUT, 'src', sizeKey, `${slug(fr, i)}.html`);
     if (jobs.some(j => j.html === html)) throw new Error(`duplicate output: ${html}`);

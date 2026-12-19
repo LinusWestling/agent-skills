@@ -1,4 +1,17 @@
-# Warm depth production
+# Rendering options
+
+The following settings describe one optional template. Suggest a composition based on the story, including ideas outside these presets. A different production method is fine when it serves the concept better. Check store requirements separately from creative preferences.
+
+## Small concept samples
+
+Use a separate config and output folder for each direction. Start with one frame per config and render with `--only 1`. When a story needs two or three images, render those together. Compare at the same scale before generating additional sizes.
+
+- **Full device.** Try `"tilt": "straight"` to show the whole screen. The default straight scale is 0.94. Adjust `deviceScale` and `dy` to fit the capture.
+- **Close-up.** Try `"closeup": { "y": 65, "zoom": 1.1 }` to fill the area below the caption with real UI, without the device. Remove device lifts for this mode. Optional `x` and `y` select how much excess image to trim from the left and top, as percentages from 0 to 100. Both default to 50. Zoom starts at 1. Check important edges on each size.
+- **Warm depth.** The example uses tilt and depth. Try a lift if the visitor needs to notice a particular result. A plain ground is possible with custom CSS and `"motif": false`.
+- **Paired images.** For a before/after story, match the subject and framing across two real states. A shared background can visually connect them. A continuous panorama spanning frames requires custom artwork outside this template.
+
+Headlines and supporting lines are optional. The template checks space rather than counting lines. On an image without copy, consider moving the subject up with a negative `dy`.
 
 ## Source material
 
@@ -54,4 +67,4 @@ These are renderer presets. Check [Apple’s current display requirements](https
 }
 ```
 
-When editing the renderer, keep the 7% tiled grain below the device and each lift in its own perspective layer. Nested 3D planes, full-frame overlays above the device and SVG turbulence can stall Chrome at 3×. Simplify a stalled frame before changing timeouts.
+When editing the renderer, keep any tiled grain below the device and each lift in its own perspective layer. Nested 3D planes, full-frame overlays above the device and SVG turbulence can stall Chrome at 3×. Simplify a stalled frame before changing timeouts.

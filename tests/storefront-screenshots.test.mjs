@@ -52,3 +52,26 @@ test('duplicate filenames cannot silently overwrite a frame', t => {
   assert.equal(result.status, 1);
   assert.match(result.stderr, /duplicate output/);
 });
+
+test('straight devices can be rendered without a headline', t => {
+  const result = render(t, ['iphone69'], [{ ...frame, headline: undefined, tilt: 'straight' }]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.html('iphone69'), /transform:rotateZ\(0deg\)/);
+  assert.doesNotMatch(result.html('iphone69'), />undefined</);
+});
+
+test('a close-up fills the available area without device chrome', t => {
+  const result = render(t, ['iphone69'], [{ ...frame, closeup: { y: 0 } }]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.html('iphone69'), /class="detail"/);
+  assert.doesNotMatch(result.html('iphone69'), /class="dev"|class="island"/);
+});
+
+test('a close-up rejects invalid zoom and incompatible lifts', t => {
+  const invalid = render(t, ['iphone69'], [{ ...frame, closeup: { zoom: 0.5 } }]);
+  assert.equal(invalid.status, 1);
+  assert.match(invalid.stderr, /zoom >= 1/);
+  const lifted = render(t, ['iphone69'], [{ ...frame, closeup: {}, lift: { crop: [0, 0, 1, 1] } }]);
+  assert.equal(lifted.status, 1);
+  assert.match(lifted.stderr, /remove device lifts/);
+});

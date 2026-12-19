@@ -15,19 +15,27 @@ Check where people arrive from. A broad searcher may need the category explained
 
 **Conversion.** Place the app icon, name and subtitle beside the first image. If the subtitle says “Home maintenance planner”, the image can answer “What should I do this weekend?” with a scheduled task list. If the name and subtitle are abstract, restore the category in the headline. Check both readings. Apple's [product page guidance](https://developer.apple.com/app-store/product-page/) describes one to three search images depending on orientation when there's no preview video. Inspect any video poster and opening too.
 
-## Choose a lead
+## Compare small creative directions
 
-Write two possible openings with the screen each needs. Reject any that depend on unshipped functionality or an unreadable detail. Choose by intent match, specificity, visible evidence and how much the headline adds to adjacent metadata. Explain the tradeoff in one sentence.
+These are examples for the same home maintenance app. Suggest different ideas when the research points elsewhere. A direction can work in a single image. A second image can reveal cause and effect, and a third can settle a remaining doubt.
+
+| Motivation | Sample opening and possible follow-up | Visual idea | Tradeoff |
+|---|---|---|---|
+| Get control of a busy weekend | “This weekend’s home tasks” | One full device showing a short plan with time estimates | Easy to recognize, but may resemble a generic task list. |
+| Avoid setting up a schedule manually | “Pick your appliances” → “See your maintenance plan” | A connected background across two real states, from appliance selection to generated tasks | The transition explains automation, but some people may see only the opener. |
+| Stop duplicating household work | “Who cleaned the filter?” → “See what’s done” → “Check what’s next” | Close-up of a named completion, then a shared list and the next due date | Specific to shared households. Disclose paid access wherever it applies. |
+
+Compare the options on intent match, distinction from observed alternatives, credibility of the visible proof and readability at thumbnail size. Explain which visitor each serves best and recommend one. When search demand is unknown, describe what evidence would change the pick.
 
 For a pet records search, “All your pet records” is broad and repeats the subtitle. “One card for vet visits” earns its space if a single card visibly groups microchip, allergy and vaccine information. “Never miss a dose” promises an outcome that a schedule cannot prove. “Which doses are due today?” is a credible lead for a medication search.
 
-### Worked sequence for a home maintenance app
+### Example expansion after choosing the weekend plan
 
 Assume the build really generates a schedule from selected appliances and sharing requires Pro. These are illustrative claims to verify for each product.
 
 | Visitor question | Headline | Supporting line | What the capture must show |
 |---|---|---|---|
-| Where do I start? | Your home’s upkeep, planned | See what needs doing this weekend. | A populated weekend plan. Lift the summary with two tasks and their estimate. |
+| Where do I start? | Your home’s upkeep, planned | See what needs doing this weekend. | A populated weekend plan. Consider lifting the summary with two tasks and their estimate. |
 | How much setup? | Pick what you own | Choose your appliances to build a schedule. | Selected dishwasher and smoke alarm with a generated task count. |
 | Has someone done it already? | See who finished the job | Share the household plan with Pro. | Completion activity for the same dishwasher, including a household member and date. |
 | Will I remember next time? | Know when it’s due again | Check the next filter cleaning date. | The same task with its next due date. Drop this frame if only a generic calendar exists. |
