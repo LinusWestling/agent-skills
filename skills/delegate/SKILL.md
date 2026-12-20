@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: Hand a task (or parts of it) to sub-agents on the latest available model with task-appropriate effort, across every agent connected in this app (Claude, Codex, Kimi, Gemini…). Lists what is available, grades the task's difficulty, matches model and effort to it, then dispatches with the app's hub tools. Use when the user types /delegate, asks to delegate, orchestrate, fan out, "use another model", or when a task splits into independent parts. Always use the latest generation at every task grade.
+description: Hand a task (or parts of it) to sub-agents on the newest model of a fitting class (tier) with task-appropriate effort, across every agent connected in this app (Claude, Codex, Kimi, Gemini…). Lists what is available, grades the task's difficulty, matches model and effort to it, then dispatches with the app's hub tools. Use when the user types /delegate, asks to delegate, orchestrate, fan out, "use another model", or when a task splits into independent parts. Pick the model class by task difficulty, then always the newest version within that class.
 ---
 
 # Delegate
@@ -15,9 +15,11 @@ no sub-agents, say so and do the work yourself.
 
 ## 0. The user decides first
 
-Respect explicit provider, effort and workspace choices. Always apply the latest-model rule.
-If a requested model is older, flag the conflict before dispatch. A request for lower cost or
-faster work can lower effort, never model generation.
+Respect explicit provider, model class, effort and workspace choices. If the user names a class
+(for example "Luna for translations"), use the newest version of that class. If the user names an
+exact version that is superseded within its class, flag the conflict before dispatch. A request for
+lower cost or faster work can mean a smaller class as well as lower effort: say which you chose and
+why before dispatching, never decide it silently.
 
 ## 1. List what is available
 
@@ -27,18 +29,21 @@ Never invent a model id.
 Each provider row may carry `usage`: its plan windows (`windows`: 5-hour session, weekly; Kimi monthly) with
 `used_pct` and `resets_at`, and `limit_hit` while one is exhausted. Step 4b uses it.
 
-## 2. Always use the latest models
+## 2. Newest model within each class
 
-Before every wave, filter each provider to its newest available generation across all tiers.
-Use live descriptions, version numbers and provider-maintained latest aliases. Compare version
-components numerically within a provider. Listing order, price and the default selection do
-not establish recency. Skip legacy, retiring and superseded models.
+Models come in classes (tiers) within a provider, such as Codex Astra, Sol, Terra and Luna, or
+Claude Opus, Sonnet and Haiku. Before every wave, group each provider's models by class and keep
+only the newest version of each class. Compare version components numerically within a class.
+Use live descriptions, version numbers and provider-maintained latest aliases. Listing order,
+price and the default selection do not establish recency. Skip legacy, retiring and superseded models.
 
-For example, when Codex offers 6.3 Astra and 6.2 variants, use 6.3 Astra for **every** grade.
-A newer release supersedes that example automatically. Never use 6.2 Astra.
-Apply this rule to retries, follow-ups and fallback providers too. Start a new session if a
-previous child is on an older model. If the latest model is unavailable or unclear, use another
-provider's confirmed latest model or wait. Never silently downgrade.
+For example, when Codex offers 6.3 Astra, 6.2 Astra, 6.2 Sol, 6.1 Sol, 6.1 Terra and 6 Luna, the
+candidates are 6.3 Astra, 6.2 Sol, 6.1 Terra and 6 Luna. Never use 6.2 Astra or 6.1 Sol while a
+newer version of the same class is listed. A class whose newest version is older than another
+class's is still a valid choice: "newest" applies within the class, not across classes.
+Apply this rule to retries, follow-ups and fallback providers too. If the newest version of a
+class is unavailable or unclear, use the newest of the neighbouring class or another provider.
+Never silently downgrade.
 
 Read `references/models.md` for access and usage constraints. Dated notes cannot override this rule.
 
@@ -57,16 +62,21 @@ grade down when the result is easy to check.
 
 ## 4. Match model and effort
 
-Choose among the latest models by task fit and available capacity, without provider bias.
-Use difficulty to set effort within the selected generation.
+Choose a class by task fit, then its newest version (step 2), then effort, without provider bias.
+Don't put the strongest class on everything: small, well-specified work on a big model wastes quota.
 
-| Grade | Effort |
-|---|---|
-| 1 | lowest offered |
-| 2 | low or medium |
-| 3 | medium |
-| 4 | high |
-| 5 | xhigh or max |
+| Grade | Class | Effort |
+|---|---|---|
+| 1 | smallest (e.g. Luna, Haiku) | lowest offered |
+| 2 | small or mid (e.g. Luna, Terra, Haiku) | low or medium |
+| 3 | mid (e.g. Terra, Sol, Sonnet) | medium |
+| 4 | strong (e.g. Sol, Astra, Opus) | high |
+| 5 | strongest (e.g. Astra, Opus) | xhigh or max |
+
+Class order comes from the provider's live descriptions; `references/models.md` keeps the owner's
+known order per provider. Bulk mechanical work (translation with a glossary, renames, data entry) fits a
+small or mid class with a stronger-class reviewer. Reviews and QA sit one class above the work they check
+when the result matters. Leads that plan, build or verify others' work take a strong class.
 
 Use the closest supported effort listed by the backend.
 - Same grade, several candidates: prefer a different provider from yours when a second opinion helps
@@ -83,7 +93,7 @@ worst outcome. Slower and continuous beats fast and stalled. The user's own choi
   is ahead of pace by more than about 15 points, its 5-hour window is at 70 % or more, or its weekly/monthly
   window is at 80 % or more. `limit_hit` means **out** until `resets_at`.
 - **Choose by headroom.** Among the models that fit the grade (step 4), prefer the provider with the most
-  room. If the best fit is hot, choose another provider’s latest suitable model. Never pick a provider that is out.
+  room. If the best fit is hot, choose another provider’s newest model of a suitable class. Never pick a provider that is out.
 - **Don't trade quality for speed.** If a grade 4–5 part fits only a hot provider, run it alone, later, or
   one at a time rather than downgrading it, and tell the user.
 - **Throttle, don't burst.** On a hot provider run at most one child at a time; elsewhere at most two per
@@ -126,7 +136,7 @@ Verify before you pass anything on: look at the diff, run the tests, or `read_se
 ## Tell the user
 
 Before dispatching, one line per part: what, who, why. Example:
-"Tests for the parser → latest Codex · medium (grade 3). README typo → latest Codex · low (grade 1)."
+"Tests for the parser → Codex 6.1 Terra · medium (grade 3). README typo → Codex 6 Luna · low (grade 1)."
 When usage changed a pick, say so: "Refactor → Kimi K3.1 Pro · medium (Codex 5-hour window at 85 %, resets 14:00)."
 After: what came back, what you checked, and anything that failed.
 

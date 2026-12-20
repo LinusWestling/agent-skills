@@ -1,10 +1,11 @@
 # Model access and usage notes
 
-Checked 2026-12-18. Refresh the live catalog before every wave. Apply the latest-generation
+Checked 2026-12-18. Refresh the live catalog before every wave. Apply the newest-within-class
 rule in SKILL.md before weighing effort, cost or provider capacity.
 
 - **Codex** has a larger ChatGPT plan. Keep at most two parallel Codex sessions and check
-  live windows before each wave. Use the newest generation even for small tasks.
+  live windows before each wave. Classes, strongest first: Astra, Sol, Terra, Luna (owner, 2026-12-20).
+  Use the newest version of the class that fits the task; small tasks belong on Terra or Luna.
 - **Claude Code** exposes aliases. Check their live descriptions. Reserve Fable for explicit
   requests or when necessary. Use another provider if the latest eligible model is unclear.
 - **Kimi Code** normally needs the user's approval. Follow the Kimi permission rules in SKILL.md.
