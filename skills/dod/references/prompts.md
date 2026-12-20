@@ -19,7 +19,12 @@ leave the rest.
 - Privacy policy, and consent if there is tracking.
 
 ## Mobile app
-- Accepted by the store (App Store, Google Play), not only submitted.
+- Lead with installed-app QA. For each target platform, agree on the journeys, evidence and defects that
+  block release. Follow the hands-on checks in SKILL.md. Include returning users and recovery from mistakes.
+- For a shared app, have one person make a change on one platform and another respond on the other.
+  Switch roles, interrupt the connection, then compare what both people see after reconnecting.
+- For submission readiness, verify the release builds and store materials. Include store approval or public
+  availability only when the chosen finish line calls for it.
 - Works on the oldest supported OS version and without a network connection, or says why it cannot.
 - Store listing, screenshots, privacy details and support address are in place.
 - Purchases can be bought, restored and cancelled. Account deletion works.

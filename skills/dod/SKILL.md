@@ -43,6 +43,9 @@ In your first message, give the user something to react to:
 
 The finish line decides everything after it. A weekend tool and a paid app need very different lists.
 
+For a mobile release, describe hands-on, installed-app QA in the proposed finish line. Distinguish readiness
+to submit from store approval and public availability. If the user already chose a finish line, carry it forward.
+
 ### 3. Work through it together
 
 Take one topic per message, with at most three questions, and suggest an answer to each so the user can simply say
@@ -55,6 +58,9 @@ Take one topic per message, with at most three questions, and suggest an answer 
 5. **Sign-off:** who says it is done, and what they look at.
 
 `references/prompts.md` has ideas per type of project. Read it when you need suggestions, and never paste it in whole.
+
+For a mobile app, use the installed-app QA guidance below when discussing quality. Carry any requirements
+the user already gave into the draft without asking for them again.
 
 Be a useful sparring partner:
 
@@ -132,6 +138,31 @@ pull request", belong in the contribution guide or agent instructions.
 Ask what has changed, or suggest what looks outdated after reading the project. Discuss it the same way as above, show
 the changes as before → after, and write them once the user agrees. Add a dated line with the reason under *Changes*.
 If a changed criterion was already checked, uncheck it until it is verified again.
+
+## Installed-app QA for mobile releases
+
+When creating or revising a mobile release definition, propose a separate, release-blocking quality
+criterion for each target platform. Write the checks so another agent can perform them directly.
+When checking an agreed criterion, use the following approach.
+
+- Reuse compatible installed builds during exploratory QA. For React Native projects, prefer an existing
+  Metro session with Fast Refresh or a full JavaScript reload. Compile only when the installed native
+  binary cannot run the changes or a required release check needs a new build.
+- Install and launch the candidate build on the iOS Simulator for iOS and the Android Emulator for Android,
+  as applicable. Exercise device-only features on appropriate hardware when needed. Report any gaps.
+- Walk through every in-scope feature through the visible UI on each platform. Start with a clean install,
+  then return with saved data. Tap, type, scroll, navigate back, cancel, and retry. Follow realistic journeys
+  across features and roles. Explore beyond a scripted happy path, including mistakes and interruptions.
+- Assess the experience at each step. Can someone discover what to do, tell what changed, and recover?
+  Look for misleading status, obscured controls, awkward keyboards, lost progress, and unnecessary work.
+  Try relevant failure cases such as denied permissions, offline changes, reconnecting, and relaunching.
+- Inspect runtime logs for crashes, hangs and unhandled errors. Record the build, OS, simulated device or
+  hardware, scenarios, expected and observed results, UX issues, and reproduction steps per platform.
+  Use test data and redact sensitive evidence. After fixes, repeat failed journeys and related regressions.
+- A build, automated suite, prototype walkthrough, or screenshots alone cannot establish hands-on QA.
+  UI automation can drive the installed app when the agent observes the results and explores what it finds.
+  Leave the affected criterion unchecked if coverage is missing or a release blocker remains. Report what
+  was actually observed and any untested risks. Never claim that testing proves there are no latent bugs.
 
 ## Check
 

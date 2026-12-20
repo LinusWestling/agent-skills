@@ -9,6 +9,7 @@ My favourite skills for AI coding agents, in the open [Agent Skills](https://age
 | [`delegate`](skills/delegate/SKILL.md) | Hand work to sub-agents on the model and effort that suit it. Made for Cadre's hub tools; elsewhere it uses the tool's own sub-agents. |
 | [`app-audit-appstore`](skills/app-audit-appstore/SKILL.md) | Audit onboarding, retention, conversion, monetization, distribution and platform features using live Apple and Google guidance. Recommends a starting platform and how to split the review. |
 | [`storefront-screenshots`](skills/storefront-screenshots/SKILL.md) | Research competitors and reviews, compare three creative directions and render App Store and Google Play screenshots. |
+| [`responsive-ux`](skills/responsive-ux/SKILL.md) | Audit how an app responds to input. Compare interactive wireframes for motion and haptics, then implement only approved changes. [Try four examples](skills/responsive-ux/assets/studies.html). |
 
 ## Install
 
@@ -28,7 +29,7 @@ current project only. While this repository is private, you need git access to i
 
 ## Use
 
-Type `/dod`, `/delegate`, `/app-audit-appstore` or `/storefront-screenshots` in Claude Code. In other agents, ask for it by name: "Use the dod skill".
+Type `/dod`, `/delegate`, `/app-audit-appstore`, `/storefront-screenshots` or `/responsive-ux` in Claude Code. In other agents, ask for it by name: "Use the dod skill".
 
 ## Add a skill
 

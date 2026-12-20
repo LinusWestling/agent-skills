@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>responsive-ux · Feedback studies</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#242720;font:15px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:0 4%}header,.row,nav button,.seg,.task{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{height:82px;border-bottom:1px solid #deded7}strong{font-size:21px;letter-spacing:-.8px}strong i{display:inline-block;color:#e9552e;font-style:normal;margin-right:8px;font-size:26px}
+small,.tag{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.2px;color:#686a61}
+main{display:grid;grid-template-columns:1fr minmax(330px,390px) 1fr;gap:4%;align-items:center;padding-block:5vh}
+button,textarea{font:inherit;color:inherit}button{background:none;border:none;padding:12px;cursor:pointer;font-weight:600;transition:transform .1s,background .16s;border-radius:14px;min-height:44px}
+button:active{transform:scale(.94);filter:brightness(.91)}button:hover{background:#00000008}button:focus-visible,input:focus-visible{outline:3px solid #5974cc}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.3vw,48px);line-height:1.03;letter-spacing:-.055em;margin:12px 0 32px}
+nav button{width:100%;text-align:left;justify-content:flex-start;padding:15px 10px;gap:14px;margin:6px 0}
+nav button[aria-current=true],.seg button[aria-pressed=true]{background:white;box-shadow:0 2px 6px #23251b0c,0 0 0 1px #23251b0b}
+nav b{border-radius:11px;background:var(--tone);padding:10px;font:600 13px monospace}nav em{display:block;color:#686a61;font-size:12px;font-style:normal;font-weight:400}
+article{background:var(--tone);border:6px solid #262820;border-radius:46px;padding:24px;min-height:594px;box-shadow:0 25px 35px -20px #2b271d44;display:flex;flex-direction:column;position:relative;overflow:hidden}
+article .tag{color:#38372f}article h2{font-size:33px;letter-spacing:-1.6px;line-height:1.1;margin:16px 0 8px}article p{font-size:15px;color:#504e47}
+#scene{display:flex;flex-direction:column;flex:1}#art{margin:auto;display:block;width:100%;height:173px;overflow:visible}
+#face{transform-origin:150px 82px}
+.task,.option,.panel{background:#fffc;width:100%;padding:16px;margin-top:8px;border-radius:18px;text-align:left}
+.task{justify-content:flex-start;gap:15px;min-height:66px}.circle{border:2px solid #aaa99f;width:27px;height:27px;border-radius:50%;display:grid;place-items:center}
+.done .circle{background:#244534;border-color:#244534;color:white}.task span{position:relative}.task span:after{content:'';position:absolute;top:50%;left:0;right:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .22s}
+.done span:after{transform:scaleX(1)}.done span{opacity:.6}
+.track{height:7px;background:#0001;border-radius:8px;margin:14px 0 4px}.track div{height:100%;background:#293c30;border-radius:8px;transition:width .32s ease-out}
+.primary,.primary:hover,.option[aria-pressed=true]{background:#252820;color:white}.primary{width:100%;padding:16px;margin-top:16px}
+.option{display:flex;justify-content:space-between}.panel{margin:auto 0;font-size:20px;letter-spacing:-.5px;padding:22px;border-bottom-left-radius:3px}
+#dial{text-align:center;margin:auto 0}output{font-size:64px;font-weight:700;letter-spacing:-4px}input{width:100%;accent-color:#252820;height:46px;cursor:grab}
+#dial .row button{background:#fffb;font-size:22px;width:54px}.ticks{background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5%);height:15px;margin:12px 8px 0}
+aside h3{margin:9px 0;font-size:23px;letter-spacing:-.8px}aside p,footer{color:#64655d;font-size:14px}
+.seg{padding:4px;background:#e8e7e1;border-radius:15px;gap:2px;margin:9px 0 18px}.seg button{flex:1;font-size:13px;padding:5px}
+hr{border:none;border-top:1px solid #dadad2;margin:22px 0}textarea{width:100%;padding:12px;border:1px solid #deddd4;border-radius:12px;resize:vertical;background:#fff9;font-size:14px}
+#wave{display:flex;height:42px;align-items:center;gap:3px;margin:10px 0}#wave i{flex:1;height:3px;border-radius:6px;background:#bdbdb4}#wave .pulse{background:#de5025}
+#copy{border:1px solid #cccac0;width:100%;margin-top:8px;font-size:14px}footer{margin-top:20px;font-size:12px}#reset{font-size:22px;padding:3px;width:44px}
+@media(max-width:950px){main{grid-template-columns:1fr 1fr;gap:24px;max-width:780px}section{grid-column:1/-1}nav{display:flex;gap:6px}nav button{font-size:13px;gap:6px}nav em,section>small,h1{display:none}header{height:60px}main{padding-block:14px}}
+@media(max-width:680px){main{display:block;max-width:450px}nav{display:grid;grid-template-columns:1fr 1fr;margin-bottom:12px}nav button{margin:0;padding:5px}nav b{padding:7px}article{padding:18px;min-height:538px}aside{margin:24px 4px}header small{font-size:9px}#art{height:145px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}button:active{transform:none}}
+a{color:inherit}main{padding-block:22px}header{height:64px}
+#tools{display:flex;gap:8px}#tools .seg{flex:1;margin:0 0 12px}#tools button{min-height:36px;font-size:12px}
+#stage{min-width:0}article{background:white;border-color:#1d211f;padding:20px;min-height:570px}
+article .tag{letter-spacing:.5px}#scene{position:relative}
+.task{background:#f1f4f1;border-radius:4px;padding:14px 12px;font-size:14px;margin:0;border-bottom:1px solid #e0e5e0}
+.task:first-of-type{border-radius:16px 16px 4px 4px}.task:last-of-type{border-radius:4px 4px 16px 16px}
+.task em{font-size:11px;font-style:normal;color:#646b63;margin-left:auto;font-weight:400}
+.task.done .circle,.track div{background:#21b868;border-color:#21b868}
+#art{width:95px;height:80px;margin:0}#profile{display:flex;align-items:center;justify-content:space-between}
+#scene small{margin:24px 0 10px}.house{margin-top:auto;display:flex;justify-content:space-around;font-size:12px;font-weight:600;background:#f3f5f2;padding:16px;border-radius:28px}
+#garden{background:#effaf2;color:#17633a;border-radius:14px;padding:14px;margin:16px 0;font-size:14px}
+.gym{background:#080b0f;color:#f6fafc;border-color:#19232b;box-shadow:inset 0 0 35px #009aff26,0 20px 34px -20px #1116}
+.gym .tag,.gym p,.gym small{color:#a7bac8}.gym h2{font-size:28px;letter-spacing:-1px}
+.gym .primary{color:white;background:#008ff0;border-radius:12px;margin-top:auto}
+.gym .panel,.gym .option,#dial .row button{background:#141c23;border:1px solid #27333f}
+.gym .panel{font-size:17px;min-height:112px;display:grid;align-content:center;margin:20px 0}
+.gym .option{margin:0 0 8px;padding:13px;border-radius:12px}
+.gym .option[aria-pressed=true]{color:#ccedff;background:#072940;border-color:#009fff}
+.gym input{accent-color:#00a4ff}.gym .ticks{color:#56bfff}
+.steps{display:flex;gap:5px;margin:6px 0 12px}.steps i{flex:1;background:#21303c;height:4px;border-radius:4px}.steps i.hit{background:#009fff}
+#seal{width:142px;height:142px;margin:auto;display:grid;place-items:center;background:#052639;border:2px solid #08acff;color:#08acff;font-size:66px;border-radius:50%;box-shadow:0 0 50px #009fff25}
+#receipt{margin-top:auto;color:#79cdff;background:#142533;padding:14px;border-radius:12px;margin-bottom:12px}
+.before #scene *{transition:none!important}.before #scene button:active{transform:none;filter:none}
+.solo #scene{justify-content:center}.solo #scene>:is(h2,p,small,.steps,.house,#profile,.track,#garden){display:none}
+.solo .primary{margin-top:16px}.solo #dial,.solo #seal{margin:20px 0;align-self:center}
+.solo .task:not(:first-of-type){display:none}.solo .task:first-of-type{border-radius:18px}
+#haptics{display:flex;align-items:center;font-size:13px;gap:6px;margin-top:8px}#haptics input{width:17px;height:17px}
+#vote,#strength{margin-bottom:10px}hr{margin:15px 0}#wave{margin:4px 0}
+@media(max-width:950px){section footer{display:none}main{padding-block:10px}}
+@media(max-width:680px){article{min-height:510px;padding:15px}#tools{gap:4px}#tools button{font-size:11px}header strong{font-size:17px}header small{letter-spacing:0}}
+.first{display:flex;align-items:center;gap:8px;margin-top:12px;color:#cadbe7}.first input{width:18px;height:18px;cursor:pointer}
+.solo .first{justify-content:center}.solo #dial{width:100%}
+</style>
+<header><strong><i>✳</i>responsive-ux</strong><small>Interaction studies</small></header>
+<main><section><small>Choose a moment</small><h1>How should<br>it feel?</h1><nav></nav><footer>Switch between Before and After at any point. Picks and notes save locally.</footer></section>
+<div id="stage"><div id="tools"><div class="seg" id="compare"><button aria-pressed="false">Before</button><button aria-pressed="true">After</button></div><div class="seg" id="scope"><button aria-pressed="true">Screen</button><button aria-pressed="false">Isolated</button></div></div><article><div class="row"><b class="tag" id="brand"></b><button id="reset" aria-label="Reset example">↻</button></div><div id="scene"></div></article><footer id="caption">After · Feedback follows the action.</footer></div>
+<aside><small>Try it</small><h3 id="title"></h3><p id="hint"></p>
+<hr><div class="row"><small>Haptic cue</small><b id="cue" aria-live="polite">Ready</b></div><div id="wave"></div><p id="device"></p><label id="haptics"><input type="checkbox" checked> Allow vibration on supported devices</label>
+<hr><small>Feedback · Auto follows the action</small><div class="seg" id="strength"></div>
+<small>Your verdict</small><div class="seg" id="vote"></div>
+<textarea id="notes" rows="2" placeholder="What should stay or change?" aria-label="Notes for this example"></textarea>
+<button id="copy">Copy all feedback</button></aside></main>
+<script>
+const $=s=>document.querySelector(s), $all=s=>[...document.querySelectorAll(s)]
+const cases=[
+['Finish a chore','Taskie · Today','#ffe1b9','Tap a chore','Watch the check, the mascot and the progress bar. Compare the first check with the last. Tap again to undo.'],
+['Pick a coach','GymApp · Onboarding','#ded9ff','Change the tone','Pick a style and watch the same advice change. Confirm your choice to finish this step.'],
+['Set a weight','GymApp · Workout','#c9eadf','Drag the scale','Log a routine set, then try again with First ever set enabled. Compare the two payoffs.'],
+['Save a plan','GymApp · Onboarding','#ffd6cf','Try a failed save','Choose a weekly target. The first save fails on purpose. Retry and check that your choice survives.']]
+let index=0, reviews=cases.map(()=>({level:3,vote:-1,notes:''})),timer
+try{reviews=JSON.parse(localStorage.responsiveUX2)||reviews}catch{}
+function save(){try{localStorage.responsiveUX2=JSON.stringify(reviews)}catch{}}
+const levels=['Quiet','Crisp','Playful','Auto'],votes=['Keep','Change','Skip']
+const scene=$('#scene'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let before=false, solo=false, milestone=false
+const strength=()=>reviews[index].level===3?(milestone?2:1):reviews[index].level
+function animate(el,frames,duration){
+ if(before||!el||reduced.matches)return
+ el.getAnimations().filter(a=>!a.transitionProperty).forEach(a=>a.cancel())
+ return el.animate(frames,{duration,easing:'cubic-bezier(.2,.7,.25,1)'})
+}
+function pop(el){const n=[.025,.09,.19][strength()];animate(el,[{transform:'scale(.94)'},{transform:'scale('+(1+n)+')'},{transform:'none'}],135+strength()*55)}
+function cue(type,celebrate=false){
+ milestone=celebrate
+ let pattern={Tick:[8],Impact:[18],Success:[12,55,24],Error:[26,45,26,45,26],Ready:[]}[type]
+ if(before)pattern=[]
+ pattern=pattern.map((v,i)=>i%2?v:Math.round(v*[.55,1,1.5][strength()]))
+ $('#cue').textContent=before?'Off':type==='Ready'?type:levels[strength()]+' · '+type
+ let ok=false
+ try{if(!before&&$('#haptics input').checked&&navigator.vibrate)ok=navigator.vibrate(pattern)}catch{}
+ $('#device').textContent=before?'Baseline · no haptic cues':ok?'Vibration requested · device dependent':'Visual simulation · no vibration here'
+ $('#wave').innerHTML=''
+ for(let i=0;i<42;i++){
+ let t=i*6,hot=false
+ pattern.forEach((v,j)=>{if(t>=0&&t<v&&j%2===0)hot=true;t-=v})
+ let bar=document.createElement('i')
+ if(hot){bar.className='pulse';bar.style.height=(12+strength()*6+Math.sin(i*2)**2*15)+'px'}
+ $('#wave').append(bar)
+ }
+ if(!before&&type!=='Ready')pop($('#wave'))
+}
+function burst(el,big=false){
+ if(before||!strength()||reduced.matches||!el||!el.getBoundingClientRect().width)return
+ let box=el.getBoundingClientRect(),count=(big?22:9)*strength()
+ for(let i=0;i<count;i++){
+ let p=document.createElement('i'),a=i/count*6.28,d=(big?120:34)*(.7+Math.random()*.7)
+ p.style.cssText='pointer-events:none;position:fixed;z-index:9;width:6px;height:10px;border-radius:3px;background:'+(index?['#009fff','#94fbff','#ffffff','#206ddd']:['#ff632b','#8465ec','#248955','#ffb300'])[i%4]+';left:'+(box.left+box.width/2)+'px;top:'+(box.top+box.height/2)+'px'
+ document.body.append(p)
+ p.animate([{transform:'scale(.4)'},{transform:'translate('+Math.sin(a)*d+'px,'+(Math.cos(a)*d-14)+'px) rotate(200deg)',offset:.64},{transform:'translate('+Math.sin(a)*d*1.1+'px,'+(Math.cos(a)*d+32)+'px) rotate(310deg)',opacity:0}],{duration:big?700:260,easing:'ease-out'}).onfinish=()=>p.remove()
+ }
+}
+function art(){
+ let points=Array.from({length:24},(_,i)=>{let a=i*Math.PI/12,r=i%2?51:67;return [150+r*Math.cos(a),79+r*Math.sin(a)].join(',')}).join(' ')
+ return '<svg id="art" viewBox="0 0 300 175" aria-hidden="true"><ellipse cx="150" cy="155" rx="50" ry="6" fill="#42240018"/><path fill="#fff" d="M47 36l4 14 12 4-12 4-4 14-4-14-12-4 12-4zm197 48 5 17 15 5-15 5-5 17-5-17-15-5 15-5z"/><g id="face"><path d="M105 82Q71 99 68 72M195 82Q229 99 232 72M132 118l-6 28h-9m51-28 6 28h9" fill="none" stroke="#282720" stroke-width="8" stroke-linecap="round"/><polygon points="'+points+'" fill="#ff712e" stroke="#ff712e" stroke-width="13" stroke-linejoin="round"/><g fill="#282720"><ellipse cx="132" cy="70" rx="5" ry="10"/><ellipse cx="168" cy="70" rx="5" ry="10"/><path d="M135 90q15 24 30 0" fill="none" stroke="#282720" stroke-width="5" stroke-linecap="round"/></g></g></svg>'
+}
+function chores(){
+ let celebrated=false
+ scene.innerHTML='<div id="profile"><div><h2>Hi, Anna</h2><p aria-live="polite"></p></div>'+art()+'</div><div class="track"><div></div></div><small>My chores</small>'+['Water the plants','Take out recycling','Fold the laundry'].map((x,i)=>'<button class="task" aria-pressed="false"><b class="circle"></b><span>'+x+'</span><em>'+[5,10,15][i]+' min</em></button>').join('')+'<div id="garden" role="status">30 minutes left today</div><div class="house"><b>● Today</b>Plan &nbsp; Shopping &nbsp; Home</div>'
+ function update(){
+ let n=$all('.done').length
+ let left=$all('.task').reduce((sum,el,i)=>sum+(el.classList.contains('done')?0:[5,10,15][i]),0)
+ $('#garden').textContent=left?left+' minutes left today':'✓ All chores complete'
+ $('.track div').style.width=n/3*100+'%'
+ $('#scene p').textContent=n===3?'All done! Enjoy your day.':n+' of 3 complete'
+ return n
+ }
+ update()
+ for(let btn of $all('.task'))btn.onclick=()=>{
+ let done=btn.classList.toggle('done'),circle=btn.firstChild
+ btn.setAttribute('aria-pressed',done);circle.textContent=done?'✓':''
+ let last=update()===3 && !celebrated
+ if(last)celebrated=true
+ cue(last?'Success':done?'Impact':'Tick',last);pop(circle)
+ if(done){
+ if(!last)burst(circle)
+ let height=[3,10,26][strength()]
+ if(!solo)animate($('#face'),[{transform:'scaleY(.91)'},{transform:'translateY(-'+height+'px) rotate('+height/3+'deg)'},{transform:'none'}],400)
+ if(last)burst($('#face'),true)
+ }
+ }
+}
+function finish(label,detail,celebrate=false){
+ scene.innerHTML='<div id="receipt" role="status"><strong>'+label+'</strong><br>'+detail+'</div>'+(celebrate?'<div id="seal">✓</div>':'')+'<button class="primary">Try again</button>'
+ cue(celebrate?'Success':'Impact',celebrate)
+ pop($('#seal')||$('#receipt'))
+ if(celebrate)burst($('#seal'),true)
+ $('.primary').onclick=()=>{render();cue('Tick')}
+}
+function choices(plan){
+ const opts=plan?['2 days','3 days','4 days']:['Positive','Balanced','Direct']
+ let selected=1,failed=false
+ scene.innerHTML='<div class="steps">'+Array.from({length:10},(_,i)=>'<i class="'+(i<(plan?10:4)?'hit':'')+'"></i>').join('')+'</div><h2>'+(plan?'How often will you train?':'Make your coach yours')+'</h2><p>'+(plan?'Set your weekly goal.':'Bench press · Coach preview')+'</p><div class="panel" role="status"></div>'+opts.map(x=>'<button class="option">'+x+'<b></b></button>').join('')+'<button class="primary">'+(plan?'Save my plan':'Use this tone')+'</button>'
+ const panel=$('.panel'),cta=$('.primary')
+ function update(){
+ $all('.option').forEach((el,i)=>{el.setAttribute('aria-pressed',selected===i);el.lastChild.textContent=selected===i?'✓':''})
+ panel.textContent=plan?opts[selected]+' a week · '+(selected+2)*4+' sessions in four weeks.':['Nice work! You hit every rep. Let’s add 2.5 kg next time.','All reps complete. Try adding 2.5 kg next time.','Target met. Add 2.5 kg.'][selected]
+ }
+ update()
+ $all('.option').forEach((el,i)=>el.onclick=()=>{selected=i;update();cue('Tick');pop(el);animate(panel,[{opacity:.5,transform:'translateY(8px)'},{opacity:1,transform:'none'}],200)})
+ cta.onclick=()=>{
+ if(!plan)return finish('Coach selected',opts[selected]+' feedback is on.')
+ cue('Impact');cta.textContent='Saving…';$all('#scene button').forEach(b=>b.disabled=true)
+ timer=setTimeout(()=>{
+ if(failed)return finish('Plan saved',opts[selected]+' a week',true)
+ failed=true;cue('Error');panel.textContent='Couldn’t save. Your choice is still here.';cta.textContent='Retry save';$all('#scene button').forEach(b=>b.disabled=false)
+ animate(panel,[0,-6,5,-3,0].map(x=>({transform:'translateX('+x+'px)'})),270)
+ },720)
+ }
+}
+function weight(){
+ scene.innerHTML='<h2>Bench press</h2><p>Set 2 of 3 · 8 reps</p><label class="first"><input type="checkbox" id="first"> First ever set</label><div id="dial"><output>60</output> kg<div class="ticks"></div><input aria-label="Weight in kilograms" type="range" min="35" max="85" step="2.5" value="60"><div class="row"><button aria-label="Decrease">−</button>2.5 kg steps<button aria-label="Increase">+</button></div></div><button class="primary">Log set</button>'
+ $('#first').onchange=e=>{$('#scene p').textContent=(e.target.checked?'Set 1':'Set 2')+' of 3 · 8 reps';cue('Tick')}
+ let input=$('#dial input'),buttons=$all('#dial button')
+ input.oninput=()=>{$('output').value=input.value;cue('Tick');animate($('.ticks'),[{opacity:.4,transform:'scaleY(.75)'},{opacity:1,transform:'none'}],110);buttons[0].disabled=input.value==='35';buttons[1].disabled=input.value==='85'}
+ buttons.forEach((b,i)=>b.onclick=()=>{input.stepUp(i?1:-1);input.oninput();pop($('#dial .row'))})
+ $('.primary').onclick=()=>finish($('#first').checked?'First set logged!':'Set logged',input.value+' kg × 8 reps · '+($('#first').checked?1:2)+' of 3 sets complete',$('#first').checked)
+}
+function controls(){
+ for(let [id,list,key] of [['strength',levels,'level'],['vote',votes,'vote']]){
+ let group=$('#'+id)
+ group.innerHTML=list.map((v,i)=>'<button aria-pressed="'+(reviews[index][key]===i)+'">'+v+'</button>').join('')
+ ;[...group.children].forEach((btn,i)=>btn.onclick=()=>{reviews[index][key]=i;save();controls();cue('Tick');group.children[i].focus({preventScroll:true})})
+ }
+}
+function render(){
+ clearTimeout(timer)
+ $('article').classList.toggle('gym',index!==0)
+ let [name,brand,color,title,hint]=cases[index]
+ $('article').style.setProperty('--tone',color);$('#brand').textContent=brand;$('#title').textContent=title;$('#hint').textContent=hint
+ $all('nav button').forEach((b,i)=>b.setAttribute('aria-current',i===index))
+ $('#notes').value=reviews[index].notes
+ controls();cue('Ready');[chores,()=>choices(false),weight,()=>choices(true)][index]()
+}
+cases.forEach(([name,brand,color],i)=>{
+ let b=document.createElement('button');b.innerHTML='<b style="--tone:'+color+'">0'+(i+1)+'</b><span>'+name+'<em>'+brand+'</em></span>'
+ b.onclick=()=>{index=i;render();cue('Tick')};$('nav').append(b)
+})
+for(const id of ['compare','scope']){
+ const buttons=$all('#'+id+' button')
+ buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach(el=>el.setAttribute('aria-pressed',el===b))
+ if(id==='compare')before=i===0
+ else solo=i===1
+ $('article').classList.toggle('before',before)
+ $('article').classList.toggle('solo',solo)
+ $('#caption').textContent=(before?'Before · Simulated baseline without motion or haptics.':'After · Feedback follows the action.')+(solo?' Isolated control.':'')
+ if(before){scene.getAnimations({subtree:true}).forEach(a=>a.cancel());document.querySelectorAll('body > i').forEach(el=>el.remove())}
+ cue('Ready')
+ })
+}
+$('#haptics input').onchange=()=>{try{navigator.vibrate?.(0)}catch{}cue('Ready')}
+$('#notes').oninput=e=>{reviews[index].notes=e.target.value;save()}
+$('#reset').onclick=()=>{render();cue('Tick')}
+$('#copy').onclick=async()=>{
+ let summary=reviews.map((r,i)=>cases[i][0]+' — '+levels[r.level]+' / '+(votes[r.vote]||'Undecided')+' '+r.notes).join('\n')
+ try{await navigator.clipboard.writeText(summary);$('#copy').textContent='Copied · paste into chat';setTimeout(()=>$('#copy').textContent='Copy all feedback',2200)}catch{prompt('Copy your feedback',summary)}
+}
+render()
+</script></html>
