@@ -60,19 +60,75 @@ article .tag{letter-spacing:.5px}#scene{position:relative}
 .solo #scene{justify-content:center}.solo #scene>:is(h2,p,small,.steps,.house,#profile,.track,#garden){display:none}
 .solo .primary{margin-top:16px}.solo #dial,.solo #seal{margin:20px 0;align-self:center}
 .solo .task:not(:first-of-type){display:none}.solo .task:first-of-type{border-radius:18px}
-#haptics{display:flex;align-items:center;font-size:13px;gap:6px;margin-top:8px}#haptics input{width:17px;height:17px}
+
 #vote,#strength{margin-bottom:10px}hr{margin:15px 0}#wave{margin:4px 0}
 @media(max-width:950px){section footer{display:none}main{padding-block:10px}}
 @media(max-width:680px){article{min-height:510px;padding:15px}#tools{gap:4px}#tools button{font-size:11px}header strong{font-size:17px}header small{letter-spacing:0}}
 .first{display:flex;align-items:center;gap:8px;margin-top:12px;color:#cadbe7}.first input{width:18px;height:18px;cursor:pointer}
 .solo .first{justify-content:center}.solo #dial{width:100%}
+
+#channels{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:6px 0}
+#channels label,.setting{display:flex;align-items:center;gap:7px;min-height:36px;font-size:14px}
+#channels input,.setting input{accent-color:#234637;width:17px;height:17px;cursor:pointer;margin:0}
+#channels label:has(input:disabled){opacity:.6}
+#scenario{margin-top:22px;border-top:1px solid #dadad2;padding-top:14px}
+#history{width:100%;margin:6px 0;padding:10px;font:inherit;background:white;color:inherit;border:1px solid #cccac0;border-radius:10px}
+#run{border:1px solid #b1b8ae;width:100%;margin-top:6px}
+#strength button{font-size:12px;padding:4px 2px}
+#strength{display:grid;grid-template-columns:1fr 1fr}
+#moment{font-weight:600;color:#254838;margin-top:8px}
+.deck{background:#f7faf1}
+.deck h2{margin-bottom:4px}
+#card{display:grid;text-align:center;align-content:center;min-height:205px;margin:20px 0;background:#fff;border:1px solid #d5dfc7;border-radius:22px;box-shadow:0 5px #e0ead3}
+#word{font:500 42px/1.2 Georgia,serif;color:#254838;letter-spacing:-1px}
+#meaning{font-size:18px;color:#56614f;margin-top:6px}
+#cardProgress{display:flex;gap:5px;margin:12px 0}
+#cardProgress i{height:8px;flex:1;background:#dce4d1;border-radius:8px}
+#cardProgress .filled{background:#367652}
+#result{font-size:14px;min-height:42px}
+.deck .primary{margin-top:auto;background:#254838}
+.solo #card{display:none}
+.solo.deck .primary{margin-top:12px}
+.still *, .still *::after,.before #scene *::after{transition:none!important}
+.still button:active{transform:none}
+@media(prefers-reduced-motion:reduce){*::after{transition:none!important}}
+@media(max-width:950px){
+ nav{display:grid;grid-template-columns:repeat(5,1fr)}
+ #scenario{margin:8px 0;padding-top:8px}
+ #scenario:not([hidden]){display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:10px}
+ #run{margin:0}
+}
+@media(max-width:680px){
+ nav{grid-template-columns:1fr 1fr}
+ #scenario:not([hidden]){grid-template-columns:1fr 1fr;gap:4px 10px}
+ #scenario>label:first-child{grid-column:1/-1}
+ #history{padding:7px}
+ .deck{min-height:410px}
+ .deck h2{margin-top:4px}
+ #card{min-height:130px;margin:12px 0}
+ #result{min-height:48px}
+}
 </style>
 <header><strong><i>✳</i>responsive-ux</strong><small>Interaction studies</small></header>
-<main><section><small>Choose a moment</small><h1>How should<br>it feel?</h1><nav></nav><footer>Switch between Before and After at any point. Picks and notes save locally.</footer></section>
-<div id="stage"><div id="tools"><div class="seg" id="compare"><button aria-pressed="false">Before</button><button aria-pressed="true">After</button></div><div class="seg" id="scope"><button aria-pressed="true">Screen</button><button aria-pressed="false">Isolated</button></div></div><article><div class="row"><b class="tag" id="brand"></b><button id="reset" aria-label="Reset example">↻</button></div><div id="scene"></div></article><footer id="caption">After · Feedback follows the action.</footer></div>
-<aside><small>Try it</small><h3 id="title"></h3><p id="hint"></p>
-<hr><div class="row"><small>Haptic cue</small><b id="cue" aria-live="polite">Ready</b></div><div id="wave"></div><p id="device"></p><label id="haptics"><input type="checkbox" checked> Allow vibration on supported devices</label>
-<hr><small>Feedback · Auto follows the action</small><div class="seg" id="strength"></div>
+<main><section><small>Choose a moment</small><h1>How should<br>it feel?</h1><nav></nav>
+<div id="scenario" hidden>
+ <label><small>Simulated history</small>
+ <select id="history">
+  <option value="0">First time</option><option value="3">Regular · 3 decks</option>
+  <option value="40">Veteran · 40 decks</option><option value="8">Returning after a break</option>
+ </select></label>
+ <label class="setting"><input type="checkbox" id="goal">Personal goal on next finish</label>
+ <button id="run">Run 10 reviews</button>
+</div><footer>Switch between Before and After at any point. Picks and notes save locally.</footer></section>
+<div id="stage"><div id="tools"><div class="seg" id="compare"><button aria-pressed="false">Before</button><button aria-pressed="true">After</button></div><div class="seg" id="scope"><button aria-pressed="true">Screen</button><button aria-pressed="false">Isolated</button></div></div><article><div class="row"><b class="tag" id="brand"></b><button id="reset" aria-label="Reset example">↻</button></div><div id="scene"></div></article><footer id="caption">After · Simulated feedback follows the action.</footer></div>
+<aside><small>Try it</small><h3 id="title"></h3><p id="hint"></p><p id="moment" hidden></p>
+<hr><div class="row"><small>Haptic cue</small><b id="cue" aria-live="polite">Ready</b></div><div id="wave"></div><p id="device"></p><div id="channels">
+ <label><input id="motion" type="checkbox" checked>Motion</label>
+ <label><input id="particles" type="checkbox" checked>Particles</label>
+ <label id="haptics"><input type="checkbox" checked>Haptics</label>
+ <label><input id="sound" type="checkbox">Sound</label>
+</div><p id="access"></p>
+<hr><small>Experience · Auto adapts</small><div class="seg" id="strength"></div>
 <small>Your verdict</small><div class="seg" id="vote"></div>
 <textarea id="notes" rows="2" placeholder="What should stay or change?" aria-label="Notes for this example"></textarea>
 <button id="copy">Copy all feedback</button></aside></main>
@@ -82,29 +138,64 @@ const cases=[
 ['Finish a chore','Taskie · Today','#ffe1b9','Tap a chore','Watch the check, the mascot and the progress bar. Compare the first check with the last. Tap again to undo.'],
 ['Pick a coach','GymApp · Onboarding','#ded9ff','Change the tone','Pick a style and watch the same advice change. Confirm your choice to finish this step.'],
 ['Set a weight','GymApp · Workout','#c9eadf','Drag the scale','Log a routine set, then try again with First ever set enabled. Compare the two payoffs.'],
-['Save a plan','GymApp · Onboarding','#ffd6cf','Try a failed save','Choose a weekly target. The first save fails on purpose. Retry and check that your choice survives.']]
-let index=0, reviews=cases.map(()=>({level:3,vote:-1,notes:''})),timer
-try{reviews=JSON.parse(localStorage.responsiveUX2)||reviews}catch{}
+['Save a plan','GymApp · Onboarding','#ffd6cf','Try a failed save','Choose a weekly target. The first save fails on purpose. Retry and check that your choice survives.'],
+['Review a deck','Ord · Swedish','#d5e8ad','Try ten reviews','Mark each card or run ten quick reviews from the start. Compare the first tap with the last, then try another deck. Changing history resets the sample.']]
+let index=location.hash==="#repeat"?4:0, reviews=cases.map(()=>({level:3,vote:-1,notes:''})),timer
+try{
+ const saved=JSON.parse(localStorage.responsiveUX2)
+ reviews=reviews.map((defaults,i)=>({...defaults,...saved?.[i]}))
+}catch{}
 function save(){try{localStorage.responsiveUX2=JSON.stringify(reviews)}catch{}}
-const levels=['Quiet','Crisp','Playful','Auto'],votes=['Keep','Change','Skip']
+const levels=['Functional','Satisfying','Expressive','Auto'],votes=['Keep','Change','Skip']
 const scene=$('#scene'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
-let before=false, solo=false, milestone=false
-const strength=()=>reviews[index].level===3?(milestone?2:1):reviews[index].level
+let before=false, solo=false, emphasis=0, audioContext, runTimer
+const strength=()=>reviews[index].level===3?emphasis:reviews[index].level
+const motion=()=>!before&&!reduced.matches&&$('#motion').checked
+function stopEffects(){
+ scene.getAnimations({subtree:true}).forEach(a=>a.cancel())
+ $('#wave').getAnimations().forEach(a=>a.cancel())
+ $all('body > i').forEach(el=>el.remove())
+ try{navigator.vibrate?.(0)}catch{}
+}
+function channels(){
+ const still=reduced.matches||!$('#motion').checked
+ document.body.classList.toggle('still',still)
+ $('#motion').disabled=reduced.matches
+ $('#particles').disabled=still
+ $('#access').textContent=reduced.matches?'System reduced motion is on. Motion and particles are off.':still?'Motion and particles are off.':''
+ stopEffects()
+ cue('Ready')
+}
+// A brief non-musical click, generated locally only after opting in.
+function clickSound(){
+ if(!$('#sound').checked||before)return
+ try{
+  audioContext??=new AudioContext()
+  const ctx=audioContext, buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.024),ctx.sampleRate)
+  const data=buffer.getChannelData(0)
+  for(let i=0;i<data.length;i++)data[i]=(Math.random()-.5)*.16*(1-i/data.length)**4
+  const source=ctx.createBufferSource()
+  source.buffer=buffer
+  source.connect(ctx.destination)
+  source.start()
+ }catch{$('#sound').checked=false;$('#access').textContent='Sound unavailable in this browser.'}
+}
 function animate(el,frames,duration){
- if(before||!el||reduced.matches)return
+ if(!motion()||!el||!strength())return
  el.getAnimations().filter(a=>!a.transitionProperty).forEach(a=>a.cancel())
  return el.animate(frames,{duration,easing:'cubic-bezier(.2,.7,.25,1)'})
 }
 function pop(el){const n=[.025,.09,.19][strength()];animate(el,[{transform:'scale(.94)'},{transform:'scale('+(1+n)+')'},{transform:'none'}],135+strength()*55)}
-function cue(type,celebrate=false){
- milestone=celebrate
+function cue(type,celebrate=false,intensity=celebrate?2:1){
+ emphasis=intensity
+ if(type!=='Ready'&&type!=='Error')clickSound()
  let pattern={Tick:[8],Impact:[18],Success:[12,55,24],Error:[26,45,26,45,26],Ready:[]}[type]
- if(before)pattern=[]
+ if(before||!$('#haptics input').checked)pattern=[]
  pattern=pattern.map((v,i)=>i%2?v:Math.round(v*[.55,1,1.5][strength()]))
- $('#cue').textContent=before?'Off':type==='Ready'?type:levels[strength()]+' · '+type
+ $('#cue').textContent=!pattern.length?(type==='Ready'&&!before?'Ready':'Off'):type
  let ok=false
- try{if(!before&&$('#haptics input').checked&&navigator.vibrate)ok=navigator.vibrate(pattern)}catch{}
- $('#device').textContent=before?'Baseline · no haptic cues':ok?'Vibration requested · device dependent':'Visual simulation · no vibration here'
+ try{if(pattern.length&&navigator.vibrate)ok=navigator.vibrate(pattern)}catch{}
+ $('#device').textContent=before?'Baseline · no haptic cues':!$('#haptics input').checked?'Haptics disabled':!pattern.length?'Waveform simulates vibration.':ok?'Vibration requested · device dependent':'Visual simulation · no vibration here'
  $('#wave').innerHTML=''
  for(let i=0;i<42;i++){
  let t=i*6,hot=false
@@ -113,10 +204,11 @@ function cue(type,celebrate=false){
  if(hot){bar.className='pulse';bar.style.height=(12+strength()*6+Math.sin(i*2)**2*15)+'px'}
  $('#wave').append(bar)
  }
- if(!before&&type!=='Ready')pop($('#wave'))
+ if(pattern.length)pop($('#wave'))
 }
 function burst(el,big=false){
- if(before||!strength()||reduced.matches||!el||!el.getBoundingClientRect().width)return
+ if(!motion()||!$('#particles').checked||!strength()||(!big&&strength()<2)||!el||!el.getBoundingClientRect().width)return
+ $all('body > i').forEach(el=>el.remove())
  let box=el.getBoundingClientRect(),count=(big?22:9)*strength()
  for(let i=0;i<count;i++){
  let p=document.createElement('i'),a=i/count*6.28,d=(big?120:34)*(.7+Math.random()*.7)
@@ -160,6 +252,7 @@ function finish(label,detail,celebrate=false){
  cue(celebrate?'Success':'Impact',celebrate)
  pop($('#seal')||$('#receipt'))
  if(celebrate)burst($('#seal'),true)
+ $('.primary').focus({preventScroll:true})
  $('.primary').onclick=()=>{render();cue('Tick')}
 }
 function choices(plan){
@@ -191,6 +284,72 @@ function weight(){
  buttons.forEach((b,i)=>b.onclick=()=>{input.stepUp(i?1:-1);input.oninput();pop($('#dial .row'))})
  $('.primary').onclick=()=>finish($('#first').checked?'First set logged!':'Set logged',input.value+' kg × 8 reps · '+($('#first').checked?1:2)+' of 3 sets complete',$('#first').checked)
 }
+function stopRun(){
+ clearInterval(runTimer)
+ runTimer=undefined
+ $('#run').textContent='Run 10 reviews'
+}
+function deck(){
+ const cards=[['vatten','water'],['sjö','lake'],['fisk','fish'],['båt','boat'],['ö','island'],
+              ['sol','sun'],['strand','beach'],['våg','wave'],['hav','sea'],['fyr','lighthouse']]
+ let completed=Number($('#history').value), count=0
+ let returning=completed===8
+ scene.innerHTML=`
+  <h2>By the sea</h2><p id="visit"></p>
+  <div id="card"><b id="word" lang="sv"></b><span id="meaning"></span></div>
+  <div class="row"><b id="total"></b><span id="lifetime"></span></div>
+  <div id="cardProgress" aria-hidden="true">${'<i></i>'.repeat(cards.length)}</div>
+  <div id="result" role="status"></div>
+  <button class="primary" id="review">Mark reviewed</button>`
+ const review=$('#review'), marks=$all('#cardProgress i')
+ function show(){
+  const finished=count===cards.length
+  $('#visit').textContent=returning?'Welcome back · Swedish vocabulary':'Swedish vocabulary'
+  $('#total').textContent=count+' of '+cards.length+' reviewed'
+  $('#lifetime').textContent=completed+(completed===1?' deck':' decks')
+  marks.forEach((mark,i)=>mark.classList.toggle('filled',i<count))
+  $('#word').textContent=finished?'Klart!':cards[count][0]
+  $('#meaning').textContent=finished?'All done':cards[count][1]
+  review.textContent=finished?'Review again':'Mark reviewed'
+ }
+ function start(){
+  stopEffects()
+  count=0
+  show()
+  $('#result').textContent=completed?'Pick up with ten more words.':'Review each word to complete your first deck.'
+  $('#moment').textContent='0 · Quiet'
+ }
+ function advance(){
+  count++
+  const finished=count===cards.length
+  const goal=finished&&$('#goal').checked
+  const first=finished&&completed===0
+  const level=first||goal?4:finished?3:completed>=10?1:2
+  if(finished){completed++;returning=false;stopRun();$('#goal').checked=false}
+  show()
+  $('#moment').textContent=['0 · Quiet','1 · Acknowledgement','2 · Satisfaction','3 · Achievement','4 · Milestone'][level]
+  $('#result').textContent=goal?'✓ Personal goal reached':first?'✓ First deck complete':finished?'✓ Deck complete':cards[count-1][0]+' reviewed · '+(cards.length-count)+' left'
+  cue(level>=3?'Success':level===2?'Impact':'Tick',level===4,level===4?2:level===1?0:1)
+  pop(marks[count-1])
+  if(finished){
+   pop($('#total'))
+   if(level===4)burst($('#total'),true)
+  }else if(level>1)animate($('#word'),[{opacity:.5,transform:'translateY(5px)'},{opacity:1,transform:'none'}],145)
+ }
+ review.onclick=()=>{
+  stopRun()
+  if(count===cards.length)start()
+  else advance()
+ }
+ $('#run').onclick=()=>{
+  if(runTimer)return stopRun()
+  start()
+  $('#run').textContent='Stop reviews'
+  advance()
+  runTimer=setInterval(advance,260)
+ }
+ start()
+}
 function controls(){
  for(let [id,list,key] of [['strength',levels,'level'],['vote',votes,'vote']]){
  let group=$('#'+id)
@@ -200,16 +359,21 @@ function controls(){
 }
 function render(){
  clearTimeout(timer)
- $('article').classList.toggle('gym',index!==0)
+ stopRun()
+ stopEffects()
+ $('#scenario').hidden=index!==4
+ $('article').classList.toggle('deck',index===4)
+ $('#moment').hidden=index!==4
+ $('article').classList.toggle('gym',index>0&&index<4)
  let [name,brand,color,title,hint]=cases[index]
  $('article').style.setProperty('--tone',color);$('#brand').textContent=brand;$('#title').textContent=title;$('#hint').textContent=hint
  $all('nav button').forEach((b,i)=>b.setAttribute('aria-current',i===index))
  $('#notes').value=reviews[index].notes
- controls();cue('Ready');[chores,()=>choices(false),weight,()=>choices(true)][index]()
+ controls();cue('Ready');[chores,()=>choices(false),weight,()=>choices(true),deck][index]()
 }
 cases.forEach(([name,brand,color],i)=>{
  let b=document.createElement('button');b.innerHTML='<b style="--tone:'+color+'">0'+(i+1)+'</b><span>'+name+'<em>'+brand+'</em></span>'
- b.onclick=()=>{index=i;render();cue('Tick')};$('nav').append(b)
+ b.onclick=()=>{index=i;render()};$('nav').append(b)
 })
 for(const id of ['compare','scope']){
  const buttons=$all('#'+id+' button')
@@ -219,17 +383,21 @@ for(const id of ['compare','scope']){
  else solo=i===1
  $('article').classList.toggle('before',before)
  $('article').classList.toggle('solo',solo)
- $('#caption').textContent=(before?'Before · Simulated baseline without motion or haptics.':'After · Feedback follows the action.')+(solo?' Isolated control.':'')
- if(before){scene.getAnimations({subtree:true}).forEach(a=>a.cancel());document.querySelectorAll('body > i').forEach(el=>el.remove())}
+ $('#caption').textContent=(before?'Before · Simulated baseline without motion, sound or haptics.':'After · Simulated feedback follows the action.')+(solo?' Isolated control.':'')
+ stopEffects()
  cue('Ready')
  })
 }
-$('#haptics input').onchange=()=>{try{navigator.vibrate?.(0)}catch{}cue('Ready')}
+$('#history').onchange=render
+for(const input of $all('#channels input'))input.onchange=channels
+reduced.addEventListener('change',channels)
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopRun();stopEffects()}})
 $('#notes').oninput=e=>{reviews[index].notes=e.target.value;save()}
-$('#reset').onclick=()=>{render();cue('Tick')}
+$('#reset').onclick=render
 $('#copy').onclick=async()=>{
  let summary=reviews.map((r,i)=>cases[i][0]+' — '+levels[r.level]+' / '+(votes[r.vote]||'Undecided')+' '+r.notes).join('\n')
  try{await navigator.clipboard.writeText(summary);$('#copy').textContent='Copied · paste into chat';setTimeout(()=>$('#copy').textContent='Copy all feedback',2200)}catch{prompt('Copy your feedback',summary)}
 }
+channels()
 render()
 </script></html>
