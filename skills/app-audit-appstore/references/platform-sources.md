@@ -1,0 +1,10 @@
+# Official growth resources
+
+| | Apple | Google |
+|---|---|---|
+| What's new | [Developer News](https://developer.apple.com/news/), [What's new on the App Store](https://developer.apple.com/app-store/whats-new/) | [Android Developers Blog](https://developer.android.com/blog), [What's new in Play](https://google.play/business/whats-new/) |
+| Onboarding and UX | [HIG: Onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding), [HIG](https://developer.apple.com/design/human-interface-guidelines/) | [Design](https://developer.android.com/design), [App quality](https://developer.android.com/quality) |
+| Subscriptions and offers | [Subscriptions](https://developer.apple.com/app-store/subscriptions/) | [Play Billing subscriptions](https://developer.android.com/google/play/billing/subscriptions) |
+| ASO and discovery | [Product page](https://developer.apple.com/app-store/product-page/), [Ratings and reviews](https://developer.apple.com/app-store/ratings-and-reviews/), [Custom product pages](https://developer.apple.com/app-store/custom-product-pages/), [In-app events](https://developer.apple.com/app-store/in-app-events/), [Getting featured](https://developer.apple.com/app-store/getting-featured/) | [Get discovered on Play search](https://support.google.com/googleplay/android-developer/answer/4448378), [Store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285), [In-app review](https://developer.android.com/guide/playcore/in-app-review) |
+| Store page growth | [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/), [App Store](https://developer.apple.com/app-store/) | [Distribution](https://developer.android.com/distribute), [Play Console Help](https://support.google.com/googleplay/android-developer/) |
+| Analytics | [Metric definitions](https://developer.apple.com/help/app-store-connect-analytics/reference/metrics-definitions/) | [Acquisition and listing metrics](https://support.google.com/googleplay/android-developer/answer/9859173) |

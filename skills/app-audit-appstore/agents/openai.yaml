@@ -1,4 +1,4 @@
 interface:
-  display_name: "app-audit-appStore"
-  short_description: "Growth audit of iOS and Android apps: ASO and downloads, conversion, retention, monetization"
-  default_prompt: "Use $app-audit-appstore to walk the app's first-session and returning-user journeys, check store presence and ASO, find the biggest distribution, conversion, retention and monetization losses, and return a ranked backlog of concrete changes with evidence and metrics."
+  display_name: "App Store & Google Play Growth Audit"
+  short_description: "Audit discovery, activation, retention and revenue"
+  default_prompt: "Use $app-audit-appstore to help me audit my app."

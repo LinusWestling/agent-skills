@@ -1,87 +1,70 @@
 ---
 name: app-audit-appstore
-description: Growth audit of an iOS App Store or Google Play app, focused on distribution (ASO: impressions, product page views, downloads, rankings, ratings), conversion, retention and monetization, examined through store presence, onboarding, UX and usability. Walks the real first session and returning-user journeys, reads store, product and subscription analytics, and returns a ranked backlog of concrete product changes and experiments with evidence and success metrics. Use for growth, ASO, store listing, keyword, ratings, activation, onboarding, paywall, pricing, trial, churn or store-page conversion audits of a mobile app. Not a compliance review; policy and release issues are only noted in one line when they block growth.
+description: >-
+  Audit growth for an iOS App Store or Google Play app. Use for ASO, listings,
+  competitor comparisons, onboarding, activation, retention, paywalls, pricing,
+  trials, churn and post-release or repeat audits. Connect store and product
+  evidence to prioritized changes. For an open-ended invocation, ask about
+  audit scope and parallel help first. Excludes release compliance reviews.
 ---
 
-# app-audit-appstore
+# App Store and Google Play growth audit
 
-Find where the app fails to be found, where users fail to reach value, come back or pay, and say exactly what to change.
+Find the biggest obstacle between discovering the app, reaching value, returning and paying. Explain what to change, what supports that judgment and what remains uncertain.
 
-## Scope
+## Start with the user's decision
 
-Four outcomes, weighted equally until the data shows where the biggest loss is:
+Read the whole request, including any other skills invoked. **For a bare invocation or a generic “audit my app”, ask these two questions together before beginning the audit or delegating.** Wait for the choices. Omit questions already answered and offer only execution options available here.
 
-1. **Distribution (ASO)**: how many people see the app and download it. That covers impressions by source (search, browse, referrals, web), keyword coverage and ranking, category, ratings volume and average, localization by market, featuring, and the store tools that add reach (custom product pages, in-app events, Play promotional content, store listing experiments). Raw volume counts here: an app with a perfect funnel and 50 impressions a day still has a distribution problem.
-2. **Conversion**: store page → install → activation (first real value) → first paywall → trial or purchase.
-3. **Retention**: first return, habit at the app's natural interval, re-engagement, churn.
-4. **Monetization**: what is free and what is paid, paywall placement and timing, plans, prices and trials, purchase and restore reliability, renewal, cancellation and win-back.
+1. **What should we focus on?** Offer quick, pre-launch, full growth, a focused deep dive, post-release or a re-audit. Suggest the best fit if context supports one.
+2. **How should we run it?** Recommend parallel help for independent passes. Offer sub-agents in this session, separate sub-sessions where supported, or this session alone. Explain briefly what could run in parallel. If only solo work is available, say so and skip this question.
 
-Store presence (title, subtitle, keywords, icon, screenshots, preview video, description, ratings) is the lens for distribution. Onboarding, UX and usability are the lens for the other three. Most findings should name a screen, step or interaction where a real user struggles, hesitates or gives up.
+For a concrete brief, infer the mode and get started. Respect an existing decision to work alone or delegate. Ask only for missing information that changes the work. Never interpret silence as authorization to spawn workers.
 
-**Out of scope:** compliance work such as privacy forms, policy declarations, SDK and target levels, version codes and release configuration. If you notice something that would block a release or get the app removed, add one line with the evidence under "Noticed outside scope" and move on. Never lead the report with it, and do not spend passes on it.
+| Mode | Scope and useful output |
+| --- | --- |
+| Quick | Follow the most consequential path and give up to five evidence-backed opportunities. |
+| Pre-launch | Compare proposed listing, available build or code and launch instrumentation. Flag hypotheses to check when real cohorts exist. |
+| Full growth | Cover distribution, conversion, retention and monetization on each relevant platform. Rank across all four. |
+| Deep dive | Answer the specific question, such as a trial drop or low search traffic. Follow adjacent steps only to explain the issue. |
+| Post-release | Identify the change, rollout, exposed versions and comparable cohorts. Separate observed changes from attribution. |
+| Re-audit | Recover the prior findings, scoring criteria and baselines. Show resolved, persistent, new and unverified items. Explain any break in comparability. |
 
-## 1. Profile the app (briefly)
+## Coordinate once
 
-- The job users hire the app for, its "aha" moment (first real value) and its natural return interval (daily logger, weekly planner, occasional tool).
-- The business model: free-tier limits, paywall triggers, plans, prices, trials and bundles.
-- What the store page promises in its first screenshots, title, subtitle and first lines. This sets what the first session must deliver.
-- Store position: category, main markets and localized listings, rating count and average per market, the search terms it should win, and three to five direct competitors and how their listings differ.
-- The data on hand: product analytics, store analytics, subscription backend, reviews, support mail, crash tool. Note the gaps.
+Encourage parallel work where permitted and useful. Split independent evidence sources, for example store research, product walkthrough, code and analytics. Give each worker a distinct question, a bounded scope and the available evidence. Request traceable sources and limitations. Keep one owner for any device or interactive session. Share the same market, versions, cohort definitions and time period. Check decisive evidence yourself and reconcile conflicts before reporting.
 
-Use a low-cost sub-agent for read-only discovery when available. Ask only for what would change the plan, such as the target market or a sign-in to a console you cannot reach.
+When multiple skills apply, reuse their research, decisions and artifacts. Assign each question once and merge overlapping findings into one report. This skill owns growth priorities and evidence. Use these specialists when available and relevant to the request.
 
-## 2. Plan the passes
+- `delegate` handles worker selection and coordination.
+- `responsive-ux` handles interaction feedback and micro-interactions.
+- `storefront-screenshots` handles screenshot storytelling and creative work.
+- `unslop` handles visual polish and copy.
 
-Start with the platform that has more users or revenue at stake. Break ties with better data. When impressions are so low that funnel numbers are mostly noise, start with distribution. One pass covers one journey end to end on one platform, for example:
+When a specialist is already running, use its findings directly. For example, if storefront-screenshots has compared competitors, extend that comparison only for missing business or pricing evidence. Keep each specialist's procedures in its own skill. Avoid duplicate discovery, prompts, scoring or deliverables. If a specialist is unavailable, continue within the requested audit and flag any material gap. An audit alone authorizes no product, store, billing or analytics changes.
 
-- Discovery: search and browse → impression → product page → download, per main market.
-- New user: store page → onboarding → first value → first paywall.
-- Returning user: days 1–7, what brings them back and what they do.
-- Paying user: purchase → access → renewal → cancel or win-back.
-- Free user hitting a limit.
+## Plan the investigation
 
-State the journeys, the reason for the order and what comes next. Check each platform on its own even with shared code, because permission prompts, paywalls, billing and notifications differ. With sub-agents, split by evidence type (walkthrough, code, numbers) and spot-check their citations before using them.
+Identify the user's job, the listing promise, the first observable outcome that fulfills it, the natural return interval, business model, target markets and available evidence. Start with the platform or journey with the most at stake, breaking ties by evidence quality. If reach is too low to interpret downstream rates, investigate distribution first. Evaluate platform differences even with shared code.
 
-## 3. Gather evidence
+Use only the relevant passes. For full growth, cover each applicable area.
 
-Every finding needs at least one kind of evidence below. The strongest have two.
+- **Distribution and competitors.** Use [store research](references/store-research.md) to compare reach, positioning, listings and unmet needs by market.
+- **Activation, retention and monetization.** Use [journey checks](references/journeys.md) for the first 60 seconds, recurring value, free limits and paid access.
+- **Analytics.** Before interpreting rates or changes, use [measurement checks](references/measurement.md) to verify collection, platform definitions, denominators and cohort maturity.
+- **Platform opportunities.** Open current [official sources](references/platform-sources.md) relevant to a finding. Verify availability, eligibility and dates where published. Cite the specific pages used. Recommend at most three features per platform and explain which loss each addresses.
 
-- **Walkthrough.** Use the app as a new user whenever a running build, simulator, emulator or a recent screen recording is available. Never start a build or take over a shared device without the user's OK. For each screen, record what the user is asked to do, how many taps and fields it takes, the time spent, permission prompts, confusing choices, dead ends, and empty, loading and error states. Repeat as a user who skips everything, refuses permissions, comes back the next day, hits the free limit, or tries to cancel. Spot-check large text, a slow network and a second language if the app ships one.
-- **Code.** Trace the routes behind each step: onboarding order and skip paths, when and how often paywalls appear, offer loading and its fallback, purchase, restore and pending handling, entitlement refresh after purchase, the manage-subscription entry, and reminders, widgets and deep links that bring users back. Cite file:line.
-- **Numbers.** Build the funnel with exact definitions (numerator, denominator, cohort, window, source). Store side: impressions → product page views → installs, by source and country. Product side: install → each onboarding step → first value → D1/D7/D30 return → paywall view → purchase start → paid. From the subscription backend: trial → paid after a full trial window, churn, refunds and billing retry. Find the biggest drop that is large enough to matter. With small samples give counts, not percentages, and call them directional. Never invent benchmarks or uplift.
-- **Store presence and ASO.** Read the live listing in each main market and compare it with competitors. Check which keywords the title, subtitle, keyword field or description actually cover, and where the app ranks for its core terms. Use the console or an ASO tool when available and say which; never guess ranks. Check whether the first two or three screenshots sell the "aha" moment and are readable at thumbnail size, and whether the main markets are localized or fall back to English. Check rating count, average and recency per market, plus when and to whom the app asks for a rating (cite file:line). Note use of custom product pages, in-app events, promotional content and listing experiments. From analytics, split impressions and downloads by source and country over time, and tie spikes and cliffs to releases, listing changes, featuring or ranking changes. Do not claim causes without evidence.
-- **Voice of the user.** Store ratings and reviews, support mail, surveys and cancellation reasons.
+Use authorized read-only evidence. Prefer an existing running build, recording or test environment. Get permission before starting a build or taking over a shared device. Use test accounts and sandbox billing for simulated transactions. Preserve the project's restrictions in every pass and worker brief. Where AI responses must be mocked, use fixtures or recordings and avoid live model calls through apps or servers.
 
-If a metric is missing, turn the finding into a "measure first" item that names the event or report to add.
+Distinguish observed behavior, code paths, measured outcomes and hypotheses. Cite screens with timestamps, file and line, named reports with filters or dated review excerpts. Use aggregate or redacted evidence. When sources disagree, explain the discrepancy. Never invent rankings, benchmarks, uplift or causality.
 
-## 4. Check current platform levers
+## Report the findings
 
-Look up current Apple and Google guidance only for the growth levers that bear on your findings. Examples: metadata fields, character limits and what search indexes; screenshot and preview rules; localization; ratings prompt APIs and their limits; featuring nominations; onboarding and permission patterns; subscription offers (introductory, promotional, win-back, offer codes); paywall and price display rules that affect conversion; product page optimization, custom product pages and Play store listing experiments; in-app events and Play promotional content; widgets, notifications and Live Activities for re-engagement. Recommend at most three platform features per platform, each tied to a finding, with eligibility checked.
+Use the owner's language and the screen names customers see. Apply the [scorecard and priority criteria](references/assessment.md) only to in-scope areas. Keep focused answers short.
 
-Open each page before citing it, prefer official sources, and note publication and effective dates. Never cite from memory. Use these as starting points and follow links to the current page:
+1. Lead with the main finding and a compact scorecard showing evidence and confidence. Give up to three priorities and why they outrank the rest.
+2. Rank concrete changes across the relevant outcomes. Connect each change to a user problem, evidence, affected platform, effort and a way to tell whether it helped. Choose the level of experiment detail to suit the decision.
+3. Identify gaps that could reverse a decision. Name the missing report, event or check. State what was walked, what was inferred and what remains unverified.
+4. Keep release compliance outside the audit. If incidentally observed, note a material blocker in one line with evidence.
 
-| | Apple | Google |
-|---|---|---|
-| What's new | [Developer News](https://developer.apple.com/news/), [What's new on the App Store](https://developer.apple.com/app-store/whats-new/) | [Android Developers Blog](https://developer.android.com/blog), [What's new in Play](https://google.play/business/whats-new/) |
-| Onboarding and UX | [HIG: Onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding), [HIG](https://developer.apple.com/design/human-interface-guidelines/) | [Design](https://developer.android.com/design), [App quality](https://developer.android.com/quality) |
-| Subscriptions and offers | [Subscriptions](https://developer.apple.com/app-store/subscriptions/) | [Play Billing subscriptions](https://developer.android.com/google/play/billing/subscriptions) |
-| ASO and discovery | [Product page](https://developer.apple.com/app-store/product-page/), [Ratings and reviews](https://developer.apple.com/app-store/ratings-and-reviews/), [Custom product pages](https://developer.apple.com/app-store/custom-product-pages/), [In-app events](https://developer.apple.com/app-store/in-app-events/), [Getting featured](https://developer.apple.com/app-store/getting-featured/) | [Get discovered on Play search](https://support.google.com/googleplay/android-developer/answer/4448378), [Store listing experiments](https://support.google.com/googleplay/android-developer/answer/6227309), [In-app review](https://developer.android.com/guide/playcore/in-app-review) |
-| Store page growth | [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/), [App Store](https://developer.apple.com/app-store/) | [Distribution](https://developer.android.com/distribute), [Play Console Help](https://support.google.com/googleplay/android-developer/) |
-| Analytics | [App Store Connect Help](https://developer.apple.com/help/app-store-connect/) | [Play Console Help](https://support.google.com/googleplay/android-developer/) |
-
-## 5. Report
-
-Write for an owner who is not an engineer. Use short sentences and the screen names users see. Explain any jargon.
-
-1. **Top three changes.** Lead with the three changes most likely to move downloads, retention or revenue, and why, in a few lines.
-2. **Ranked backlog**, grouped under Distribution (ASO), Conversion, Retention and Monetization. Rank by expected impact on the target metric × confidence ÷ effort. For each item give:
-   - **Problem**, as the user experiences it, with the screen or step.
-   - **Evidence**: a walkthrough note, file:line, a metric with its definition, or a review quote.
-   - **Change**: a concrete flow, design or copy change. "Consider improving X" is not a change.
-   - **Measure**: the metric and its baseline, and how to test (A/B test, before/after, store experiment), with the volume needed. When volume is too low, say "ship it and watch the counts and reviews".
-   - **Effort** (S/M/L) and the platforms affected.
-3. **Measure first**: the gaps that block a decision, each with the event or report to add.
-4. **Noticed outside scope**: one line each, if any.
-5. **Coverage**: one or two lines on which journeys and platforms were walked, which were only read in code or data, and what remains.
-
-Give the report in chat. Write a file in the repo only if the user asks or the audit spans several sessions. Then keep one short note (for example `docs/app-audit.md`) and condense it into a dated summary when the audit is complete.
+Report in chat unless the user requests a file or the audit spans several sessions. In the latter case, keep one shared dated summary, respecting any read-only request.
