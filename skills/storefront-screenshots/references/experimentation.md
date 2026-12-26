@@ -1,0 +1,13 @@
+# Test for qualified downloads
+
+Define the audience, store, entry surface, market, locale and decision before choosing a variant. Reuse an existing growth audit. Keep the original as control. Start with the biggest credible obstacle. A useful default order is promise → first visible outcome → sequence → framing → headline → localization → style → details. Move localization earlier for a mismatched market.
+
+Test a complete concept to select a direction. To learn why it works, isolate one variable on the next pass. For example, compare the same task and headline in a full device versus a crop. Keep icon, other frames, metadata, territory and targeting constant. Track disruptive releases, campaigns and mix changes.
+
+## Choose a valid outcome
+
+- **Apple.** Use [Product Page Optimization](https://developer.apple.com/help/app-store-connect-analytics/acquisition/product-page-optimization/) for comparable treatments. Report the console's conversion definition, exposure and uncertainty. Overall [App Store conversion](https://developer.apple.com/help/app-store-connect-analytics/reference/metrics-definitions/) includes total downloads and pre-orders divided by unique device impressions. Separate redownloads. For new acquisition, also inspect first-time downloads per comparable unique impression when available. Label this derived indicator. Downloads can bypass a page visit.
+- **Google Play.** Check [experiment targets](https://support.google.com/googleplay/android-developer/answer/12053285) and [report definitions](https://support.google.com/googleplay/android-developer/answer/9859173). Select the install-specific outcome available in that console. Record whether it measures clicks or completed acquisitions. Listing CTR can include Open and Pre-register. Check actual listing acquisitions and new users separately. Use an impression denominator only for a matching population and surface. Otherwise label visitor-to-acquisition conversion or the available proxy.
+- **Quality.** Check first useful action, later use, uninstall, trial or revenue signals if attribution permits. Never assign aggregate downstream changes to a variant without a valid link. A higher click rate alone cannot establish more downloads.
+
+Set a worthwhile improvement, available traffic, decision window and guardrails before the run. Use the store's estimates and confidence or interval reporting. Record absolute rates, percentage point change and relative change separately. Keep the control when inconclusive. With low traffic, narrow the variants, check comprehension and identify what evidence is missing. Avoid fixed impression cutoffs, early winner calls and causal claims from before/after counts.

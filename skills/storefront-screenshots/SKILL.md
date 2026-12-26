@@ -1,37 +1,46 @@
 ---
 name: storefront-screenshots
-description: Research competitors and reviews, propose creative directions, write captions, audit or render App Store and Google Play screenshots from real captures. Use for storefront storytelling, ASO, screenshot design and Warm depth artwork. Ordinary QA screenshots and general website mockups are outside this skill.
+description: >-
+  Research, audit, write, compare or render App Store and Google Play screenshots
+  from real captures. Use for storefront design, ASO, impression-to-download
+  conversion, creative testing, screenshot captions and Warm depth artwork.
+  Excludes ordinary QA screenshots and website mockups.
 ---
 
 # Storefront screenshots
 
-Help a visitor see why this app fits their situation. Suggest art direction based on what the app can show and what the audience cares about. **Every design idea in this skill and its references is optional**, including Warm depth, composition, typography, copy length and sequence. Explain your choices and propose better ideas when they fit. Respect the user's brief, truthful representation, privacy, and applicable store requirements.
+Optimize for **qualified downloads**. A visitor should recognize the app's purpose, see a credible reason to choose it and find the promised experience after installation. Use visual craft to make that decision easier. Treat aesthetic preferences and predicted conversion gains as hypotheses.
 
-Match the scope. For an audit, prioritize problems and concrete replacements. For strategy or copy, deliver concepts and capture gaps. For a new set, explore first. For an approved direction, resize, or focused edit, go straight to the requested work.
+Match the request. For an audit, prioritize problems and concrete replacements. For a copy brief, use storyboards. For a chosen direction, resize or focused edit, go straight to the requested work. For a new set, explore first. Respect the user's style, market and product constraints.
 
-## 1. Understand the app and research the market
+## 1. Find the reason to download
 
-Read the listing, subtitle, icon, release features, purchase gates and available captures. Look for fastlane metadata, marketing folders, demo fixtures and design tokens. Identify the store, territory, language, audience, likely search terms or referral context, and the moment someone needs the app. Label assumptions.
+Read listing metadata, release features, purchase gates, captures, demo fixtures and design tokens. Identify the store, surface, language, territory, audience and query or campaign. Establish the baseline opening and what someone can understand without expanding it. Separate a reach problem from a conversion problem. Label assumptions.
 
-For open-ended creative or ASO work, follow [Market research](references/research.md). Prefer one available low-cost exploratory sub-agent for the competitor scan, finishing that same assignment with review analysis. Otherwise do a bounded pass yourself using available evidence. While it runs, verify what the app actually does and map promising claims to screens. Check the returned sources before deciding what to recommend.
+For open-ended creative or ASO work, use [market research](references/research.md). Reuse current research from the user or a concurrent `app-audit-appstore` pass. Let that skill own the wider funnel diagnosis. Share the competitor scan, intent and measurement definitions. When permitted, use `delegate` for one read-only research pass while verifying claims against the app. Avoid duplicate research and questions.
 
-Summarize what competitors promise, what customers want, and where this app can credibly stand out. Distinguish evidence from hypotheses. Never invent rankings, query volumes, reviews or performance.
+Map each promising message to visible evidence, release availability and paid access. If a capture is missing, specify the exact state needed and label the proposal. Use mocked or recorded AI responses for sample states and walkthroughs. Never trigger a live model through a build or server. Keep private data out of sample content and research briefs.
 
-## 2. Explore three directions at small scale
+## 2. Compare concepts at the size people see
 
-When the direction is open, use [Story and ASO](references/story.md) to develop **three distinct approaches with 1–3 screenshots each**. Start with one per direction when that conveys the idea. Add a second or third only when needed to judge the story or composition. Use one representative size and locale initially unless requested otherwise.
+Use [story and intent](references/story.md) and [layout choices](references/layout-and-hierarchy.md). For an open brief, compare **three genuinely different directions** with one to three frames each. Start with one representative locale and size. Use more frames when the sequence matters. The current listing is the control when available.
 
-- Give each direction a distinct visitor motivation, opening promise and visual approach. Suggest why it might work, which evidence supports it and what it risks. Changing only colors or wording gives little to compare.
-- For each frame identify the question, proposed copy, actual screen and visible evidence. Disclose paid features accurately. Replace unsupported claims. If a capture is missing, describe the exact state needed and label the storyboard as a proposal.
-- For visual work, render the small samples from real captures and show them together at comparable scale. For copy-only work, compare storyboards. Recommend one direction and explain the tradeoff.
-- For exploration, finish with the comparison and invite a choice or hybrid. Expand only the chosen approach. If the user asked for a finished set and left the choice to you, select the strongest and continue.
+- **Clarity.** Show the outcome in recognizable UI with as little explanation as possible.
+- **Differentiation.** Show a specific reason to choose this app over the nearest alternative.
+- **Emotional appeal.** Make the desired situation tangible while keeping the product in use visible.
 
-## 3. Compose and review
+Adapt these starting points to the evidence. For each concept name the visitor, opening promise, exact copy, screen, proof and main risk. Changing the background alone rarely explores a different reason to download. When investigating a single design variable, deliberately hold the other elements fixed instead.
 
-Possible treatments include a close-up of one decisive detail, a straight full-device portrait, a before/after pair using two genuine app states, a connected panorama, or an approach you invent. Consider how the composition helps someone understand the promise. Suggest changes when a treatment hides the proof or feels interchangeable with competitors.
+For visual work, render small samples from real captures and compare at equal scale. Check the first frame alone, then the opening strip with the icon, name and surrounding listing. Use [platform checks](references/platform-differences.md) for each target. Compare using the [review criteria](references/evaluation.md). Explain why one option deserves the next test and what evidence would change the choice.
 
-Warm depth is one option. A brand gradient, soft grain, faint icon motif, rounded headline, tilted titanium device and lifted UI card can draw attention to a particular action. Use any subset that helps. See the [rendering guide](references/rendering.md), [example config](template/example.config.json) and [renderer](template/render.mjs) for production. The bundled tool uses Node 22+ and Chrome. Its defaults do not limit creative proposals.
+For exploration, invite a choice or hybrid. Expand only the selected approach. If the user asked for a finished set and left the choice to you, select the strongest and continue.
 
-Review the first image alone, the strip at phone size and each full image. Can a stranger name the task, point to proof and explain what the next swipe adds? Check language, sample data, access labels, legibility, crops, device representation and actual exported sizes. Distinguish your visual judgment from feedback by real viewers.
+## 3. Produce and verify
 
-Deliver the requested copy or exports, editable sources, previews and unresolved gaps. Report what you checked. Keep previews out of upload assets. Publishing, changing live metadata and launching experiments need an explicit request.
+Use the [rendering guide](references/rendering.md), [example config](template/example.config.json), [renderer](template/render.mjs) and [comparison tool](template/preview.mjs) when suitable. Other production methods are welcome. Warm depth is one option alongside straight devices, close-ups and plain UI.
+
+Inspect actual exports for crop, contrast, localization, device accuracy, sample data, access labels and size. Use clean output folders for final delivery. Keep review files separate from upload assets. Report what you checked, what was simulated and what remains uncertain.
+
+When recommending a test, consult [experiment design](references/experimentation.md). For claims about what converts, use [evidence and limits](references/conversion-evidence.md) and verify current sources. A polished mockup, a competitor's ranking or a preference score cannot establish download lift.
+
+Deliver the requested copy or exports, editable sources and previews. Publishing, changing live metadata and launching experiments need an explicit request.

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storefront comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4f1;color:#202522;font:15px/1.45 system-ui,sans-serif}
+header,main{max-width:1640px;margin:auto;padding:24px clamp(14px,3vw,54px)}
+header{border-bottom:1px solid #d5dad6}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,36px);letter-spacing:-.045em}
+p,small{color:#59645e}header p{margin:4px 0 18px}
+nav,.tabs,.app,.heading{display:flex;align-items:center;gap:12px}
+nav,.tabs{flex-wrap:wrap}.tabs{gap:4px}
+button,select{appearance:none;font:inherit;font-weight:550;font-size:14px;color:inherit;background:white;border:1px solid #c9cfc9;min-height:42px;border-radius:10px;padding:8px 13px;cursor:pointer}
+select{appearance:auto;height:42px;max-width:100%}button[aria-pressed=true]{background:#184d39;color:white;border-color:#184d39}
+:focus-visible{outline:3px solid #bb6621;outline-offset:3px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),390px));gap:26px}
+.heading{justify-content:space-between;margin-bottom:12px}h2{font-size:18px;overflow-wrap:anywhere}
+article{--ink:#131816;--secondary:#566059;--paper:white;--accent:#106440;color:var(--ink);background:var(--paper);border:1px solid #0001;border-radius:20px;overflow:hidden;padding:18px 16px}
+.dark article{--ink:#fbfbfd;--secondary:#b8bfbc;--paper:#171918;--accent:#81e7ab}
+article.apple{--accent:#0067cd}.dark article.apple{--accent:#78baff}
+.app{margin-bottom:16px}.app>div:first-of-type{flex:1;min-width:0}.app b,.app span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app b{font-size:17px}.app span,article small{color:var(--secondary);font-size:13px}
+.app img,.placeholder{width:58px;height:58px;border-radius:14px;background:#8882}
+.cta{border-radius:24px;background:var(--accent);color:var(--paper);font-weight:650;font-size:14px;text-align:center;padding:7px 16px}
+.strip{display:flex;gap:8px;overflow-x:auto;align-items:start;scroll-snap-type:x proximity;padding-bottom:8px}
+.strip a{flex:none;scroll-snap-align:start}
+.strip img{display:block;width:100%;border-radius:10px;box-shadow:inset 0 0 0 1px #8883}
+.poster{position:relative}.poster:after{content:'▶';position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);border-radius:50%;background:#000a;color:white;padding:10px 15px}
+.search{padding:10px 14px;background:#8882;border-radius:10px;margin-bottom:22px}
+.info{margin:16px 0 0;border-top:1px solid #8884;padding-top:12px}
+details{margin-top:13px;font-size:13px;color:#434f49}summary{cursor:pointer;font-weight:600;min-height:32px}
+details p{margin:6px 0}details strong{color:#934009}
+@media(max-width:500px){nav{gap:8px}main{justify-content:center}.tabs button{padding-inline:9px}header{padding-bottom:14px}}
+</style>
+<header><h1>Storefront comparison</h1>
+<p>Simulated placement · Local exports only. Select an image to inspect it at full size.</p>
+<nav aria-label="Preview controls">
+<select id="size" aria-label="Device and locale"><!--sizes--></select>
+<div class="tabs" id="surfaces"></div>
+<button id="theme" aria-pressed="false">Dark storefront</button>
+<button id="media" aria-pressed="true">Preview media</button>
+</nav></header>
+<main></main>
+<script>
+const groups = /*reports*/;
+const $ = s => document.querySelector(s);
+const node = (tag, cls, text) => {
+  const el=document.createElement(tag);
+  el.className=cls;
+  if(text!==undefined) el.textContent=text;
+  return el;
+};
+const img = (src,alt) => Object.assign(node('img',''),{src,alt});
+let surface;
+function render(reset=false) {
+  const sets=groups[Number($('#size').value)];
+  const modes=sets[0].play?['Play listing','Opening strip','First frame']:['App Store search','Product page','First frame'];
+  if(reset) surface=modes[0];
+  const listing=surface==='Product page'||surface==='Play listing';
+  const single=surface==='First frame';
+  const media=$('#media').getAttribute('aria-pressed')==='true';
+  $('#media').hidden=single||!sets.some(s=>s.poster||(s.graphic&&listing));
+  if(reset){
+    $('#surfaces').replaceChildren(...modes.map(name=>{
+      const button=node('button','',name);
+      button.onclick=()=>{surface=name;render()};
+      return button;
+    }));
+  }
+  for(const b of $('#surfaces').children)b.setAttribute('aria-pressed',String(b.textContent===surface));
+  $('main').replaceChildren();
+  sets.forEach(s=>{
+    const section=node('section','');
+    const heading=node('div','heading');
+    heading.append(node('h2','',s.label),node('small','',s.frames.length+' rendered'));
+    const card=node('article',s.play?'play':'apple');
+    card.dir=s.direction||'auto';
+    card.lang=s.locale;
+    if(surface==='App Store search')card.append(node('div','search',s.searchTerm||'Search'));
+    const app=node('div','app'), title=node('div','');
+    title.append(node('b','',s.name),node('span','',s.subtitle||''));
+    app.append(s.icon?img(s.icon,''):node('span','placeholder'),title,node('div','cta',s.action||(s.play?'Install':'Get')));
+    if(!single)card.append(app);
+    const strip=node('div','strip');
+    strip.tabIndex=0;
+    strip.setAttribute('role','region');
+    strip.setAttribute('aria-label',s.label+' screenshots');
+    const items=single?s.frames.slice(0,1):s.frames.slice();
+    const cover=media&&!single&&(s.poster||(listing&&s.graphic));
+    if(cover)items.unshift({src:cover,poster:!!s.poster,wide:s.coverWide});
+    for(const f of items){
+      const a=node('a',f.poster?'poster':'');
+      a.href=f.src;a.target='_blank';a.rel='noopener';
+      a.style.width=single||f.wide?'100%':listing?'46%':'calc((100% - 16px)/3)';
+      a.append(img(f.src,f.number?'Screenshot '+f.number:f.poster?'Video poster':'Feature graphic'));
+      strip.append(a);
+    }
+    card.append(strip);
+    if(listing&&s.description)card.append(node('div','info',s.description));
+    const details=node('details','');
+    const count=s.frames.reduce((n,f)=>n+f.warnings.length,0);
+    details.append(node('summary','',count?count+' review flags':'Inspect measurements'));
+    for(const f of s.frames){
+      details.append(node('p','',f.number+' · '+f.summary));
+      for(const warn of f.warnings)details.append(node('strong','',warn+' '));
+    }
+    section.append(heading,card,details);
+    $('main').append(section);
+  });
+}
+$('#size').onchange=()=>render(true);
+for(const id of ['theme','media'])$('#'+id).onclick=e=>{
+  const on=e.target.getAttribute('aria-pressed')!=='true';
+  e.target.setAttribute('aria-pressed',String(on));
+  if(id==='theme')document.body.classList.toggle('dark',on);
+  else render();
+};
+render(true);
+</script></html>

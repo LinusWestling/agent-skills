@@ -1,15 +1,17 @@
 #!/usr/bin/env node
-// "Warm depth" storefront screenshot renderer.
+// Storefront screenshot renderer. Use --stress to check expanded captions.
 // Plain Node 22+, no npm install. Renders with the installed Google Chrome over the DevTools protocol.
 //
 //   node render.mjs <config.json>                 render every frame at every size in the config, plus the search preview
 //   node render.mjs <config.json> --only 1,3      only frames 1 and 3 (1-based)
 //   node render.mjs <config.json> --size iphone69 only one size (iphone69 | iphone65 | ipad13 | play)
 //   node render.mjs <config.json> --html          write the HTML sources only (no Chrome; open them in a browser to tweak)
-//   node render.mjs <config.json> --no-preview    skip the App Store search-result preview
+//   node render.mjs <config.json> --no-preview    skip review files and search preview
 //
 // Paths in the config are relative to the config file (or absolute, or ~/...). See example.config.json and SKILL.md.
 import fs from 'node:fs';
+import { inspectCaption } from './inspect.mjs';
+import { writeReview } from './preview.mjs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -22,7 +24,7 @@ let cfgArg;
 for (let i = 0; i < argv.length; i++) { if (VALUE_OPTS.has(argv[i])) i++; else if (!argv[i].startsWith('--')) { cfgArg = argv[i]; break; } }
 const opt = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : undefined; };
 const has = (n) => argv.includes(n);
-if (!cfgArg) { console.error('usage: node render.mjs <config.json> [--only 1,2] [--size iphone69] [--html] [--no-preview] [--out dir]'); process.exit(1); }
+if (!cfgArg) { console.error('usage: node render.mjs <config.json> [--only 1,2] [--size iphone69] [--html] [--no-preview] [--stress] [--out dir]'); process.exit(1); }
 const cfgPath = path.resolve(cfgArg);
 const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
 const BASE = path.dirname(cfgPath);
@@ -38,6 +40,16 @@ const SIZES = {
   iphone65: { W: 1284, H: 2778, dpr: 3, kind: 'phone' },   // optional: iPhone 6.5"
   ipad13: { W: 2064, H: 2752, dpr: 2, kind: 'tablet' },    // iPad 13" (needs iPad captures)
   play: { W: 1080, H: 1920, dpr: 3, kind: 'phone' },       // Google Play phone (9:16)
+};
+
+for (const [key,size] of Object.entries(SIZES)) {
+  SIZES[key+'Landscape'] = { ...size, W:size.H, H:size.W, landscape:true };
+}
+const presets = {
+  straight: { tilt:'straight', motif:false },
+  detail: { closeup:{y:0}, motif:false },
+  depth: {},
+  raw: { motif:false },
 };
 
 // ------------------------------------------------------------------ colour
@@ -108,7 +120,9 @@ const CSS = `html,body{margin:0;background:#000}
 .fl{position:absolute;background-repeat:no-repeat}
 .floor{position:absolute;border-radius:50%}
 `;
-const doc = (inner, title) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title}</title><style>${CSS}</style></head><body>${inner}${GRAIN_JS}</body></html>`;
+const direction = cfg.direction ?? 'auto';
+if (!['auto','rtl','ltr'].includes(direction)) throw new Error('direction must be auto, rtl or ltr');
+const doc = (inner, title) => `<!doctype html><html lang="${cfg.locale || 'en'}"><head><meta charset="utf-8"><title>${title}</title><style>${CSS}</style></head><body>${inner}${GRAIN_JS}</body></html>`;
 
 // ------------------------------------------------------------------ device
 // Titanium band + black bezel + thickness slabs (seen at an angle under CSS perspective) + side buttons + glare.
@@ -158,7 +172,7 @@ function layout(size, img) {
   const w = size.W / size.dpr, h = size.H / size.dpr;
   const tablet = size.kind === 'tablet';
   const u = tablet ? (w / 440) * 0.72 : w / 440;           // type + geometry unit
-  const capTop = 66 * u * (tablet ? 0.9 : 1);
+  const capTop = 44 * u * (tablet ? 0.9 : 1);
   const top = tablet ? 0.27 * h : (276 / 956) * h * (h / w > 2 ? 1 : 0.96);
   const aspect = img.h / img.w;
   // Device bottom lands at (or just past) the frame's bottom edge, like the reference.
@@ -173,14 +187,27 @@ const TILTS = {
 };
 
 // ------------------------------------------------------------------ one frame
-function frameHtml(fr, i, sizeKey) {
+function frameHtml(frame, i, sizeKey) {
   const size = SIZES[sizeKey];
+  const preset = frame.preset ?? cfg.preset ?? (size.landscape ? 'raw' : 'straight');
+  if (!Object.hasOwn(presets, preset)) throw new Error('unknown preset: ' + preset);
+  const fr = { ...presets[preset], ...frame };
   const override = fr.screenshots?.[sizeKey];
+  if (size.landscape && !override) throw new Error('supply screenshots.'+sizeKey+' with a real landscape capture');
   if (!override && (sizeKey === 'ipad13' || sizeKey === 'play')) {
     throw new Error(`frame ${i + 1}: supply screenshots.${sizeKey} with a real ${sizeKey === 'play' ? 'Android' : 'iPad'} capture`);
   }
   const shotPath = res(override || fr.screenshot);
   const img = pngSize(shotPath);
+  if (size.landscape && img.w <= img.h) throw new Error('expected landscape capture for '+sizeKey);
+  if (size.landscape && preset !== 'raw') throw new Error('landscape requires preset raw');
+  if (preset === 'raw') {
+    if (fr.headline || fr.sub || fr.sticker || fr.lift || fr.lifts?.[sizeKey] || fr.closeup)
+      throw new Error('raw uses only the capture. Remove captions, stickers, lifts and closeup');
+    if (Math.abs(img.w / img.h - size.W / size.H) > .001)
+      throw new Error('raw capture must match the export aspect ratio for '+sizeKey);
+    return `<img alt="" style="display:block;width:${size.W/size.dpr}px;height:${size.H/size.dpr}px" src="${fileUrl(shotPath)}">`;
+  }
   const L = layout(size, img);
   const u = L.u;
   const g = GROUNDS[fr.ground || AUTO_GROUNDS[i % AUTO_GROUNDS.length]];
@@ -237,9 +264,9 @@ function frameHtml(fr, i, sizeKey) {
     subject = `<div class="detail" style="position:absolute;overflow:hidden;top:${top}px;width:${L.w}px;height:${height}px"><img alt="" src="${fileUrl(shotPath)}" style="position:absolute;width:${w}px;height:${h}px;left:${(L.w - w) * x / 100}px;top:${(height - h) * y / 100}px"></div>`;
   }
 
-  const h1 = (fr.headlineSize || 38) * u, p = 17.5 * u;
+  const h1 = (fr.headlineSize || 42) * u, p = (fr.subSize || 20) * u;
   return `<div class="fr" style="width:${L.w}px;height:${L.h}px;--em:${g.em};--sub:${g.sub};color:${g.ink}"><div class="bg" style="background:${g.bg}"></div><div class="grain" data-tile="${Math.round(128 * u)}"></div>${motifHtml(g, L, tilt, fr.motif)}
-<div class="cap" style="left:${32 * u}px;right:${30 * u}px;top:${L.capTop}px"><h1 style="font-size:${h1}px;line-height:1.06;letter-spacing:${-0.6 * u}px">${fr.headline ?? ''}</h1>${fr.sub ? `<p style="font-size:${p}px;line-height:1.36;margin-top:${14 * u}px;max-width:${340 * u * (L.tablet ? 1.6 : 1)}px">${fr.sub}</p>` : ''}</div>
+<div class="cap" dir="${direction}" style="left:${32 * u}px;right:${30 * u}px;top:${L.capTop}px"><h1 style="font-size:${h1}px;line-height:1.06;letter-spacing:${-0.6 * u}px">${fr.headline ?? ''}</h1>${fr.sub ? `<p style="font-size:${p}px;line-height:1.36;margin-top:${14 * u}px;max-width:${340 * u * (L.tablet ? 1.6 : 1)}px">${fr.sub}</p>` : ''}</div>
 ${subject}${lifts}${stickers}</div>`;
 }
 
@@ -289,7 +316,7 @@ async function launchChrome() {
   await send('Page.enable');
   return {
     close() { try { ws.close(); } catch {} close(); },
-    async shoot(htmlFile, png, w, h, dpr) {
+    async shoot(htmlFile, png, w, h, dpr, sizeKey) {
       await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: dpr, mobile: false });
       const loaded = new Promise((r) => { const l = (d) => { if (d.method === 'Page.loadEventFired') { listeners.delete(l); r(); } }; listeners.add(l); });
       await send('Page.navigate', { url: fileUrl(htmlFile) });
@@ -298,18 +325,13 @@ async function launchChrome() {
         await document.fonts.ready;
         await Promise.all([...document.images].map(i => i.decode()));
         await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-        const cap = document.querySelector('.cap');
-        if (!cap) return;
-        if (!cap.textContent.trim()) return;
-        if (cap.scrollWidth > cap.clientWidth) return 'shorten headline or sub-line (caption overflow)';
-        if (cap.getBoundingClientRect().bottom > document.querySelector('.dev, .detail').getBoundingClientRect().top)
-          return 'caption reaches image, shorten copy or increase dy';
       })()`, awaitPromise: true, returnByValue: true }, 30000);
       if (check.exceptionDetails) throw new Error(check.exceptionDetails.exception?.description || 'image decode or layout check failed');
-      if (check.result.value) throw new Error(check.result.value);
+      const review = sizeKey && await inspectCaption(send, w, sizeKey.startsWith('play'), has('--stress'));
       const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false, clip: { x: 0, y: 0, width: w, height: h, scale: 1 } }, 90000);
       fs.mkdirSync(path.dirname(png), { recursive: true });
       fs.writeFileSync(png, Buffer.from(r.data, 'base64'));
+      return review;
     },
   };
 }
@@ -332,7 +354,7 @@ for (const sizeKey of sizes) {
     if (jobs.some(j => j.html === html)) throw new Error(`duplicate output: ${html}`);
     fs.mkdirSync(path.dirname(html), { recursive: true });
     fs.writeFileSync(html, doc(frameHtml(fr, i, sizeKey), `${cfg.app?.name || 'app'} ${i + 1}`));
-    jobs.push({ html, png: path.join(OUT, sizeKey, `${slug(fr, i)}.png`), w: size.W / size.dpr, h: size.H / size.dpr, dpr: size.dpr, W: size.W, H: size.H });
+    jobs.push({ sizeKey, number:i+1, html, png: path.join(OUT, sizeKey, `${slug(fr, i)}.png`), w: size.W / size.dpr, h: size.H / size.dpr, dpr: size.dpr, W: size.W, H: size.H });
   });
 }
 if (!jobs.length) throw new Error('no matching frames or sizes');
@@ -344,23 +366,56 @@ let browser;
 const budget = 30000 + jobs.length * 90000 + 60000;
 setTimeout(() => { console.error(`watchdog: render exceeded ${budget / 1000}s, killing Chrome`); browser?.close(); process.exit(2); }, budget).unref();
 
+// Discard stale generated review files before overwriting any PNG they reference.
+const previous = path.join(OUT, 'review.json');
+if (fs.existsSync(previous)) {
+  if (JSON.parse(fs.readFileSync(previous, 'utf8')).generator !== 'storefront-screenshots')
+    throw new Error('Unrecognized review.json. Choose a clean output folder.');
+  for (const name of ['search-preview.png', 'review.html', 'review.json'])
+    fs.rmSync(path.join(OUT, name), { force: true });
+} else if (!has('--no-preview') && fs.existsSync(path.join(OUT, 'review.html'))) {
+  throw new Error('Existing review.html. Choose a clean output folder.');
+}
 let failed = 0;
 try {
   browser = await launchChrome();
   for (const j of jobs) {
     const t0 = Date.now();
     try {
-      await withTimeout(browser.shoot(j.html, j.png, j.w, j.h, j.dpr), 120000, path.basename(j.png));
+      j.review = await withTimeout(browser.shoot(j.html, j.png, j.w, j.h, j.dpr, j.sizeKey), 120000, path.basename(j.png));
       const s = pngSize(j.png);
       const ok = s.w === j.W && s.h === j.H && s.colorType === 2;
       if (!ok) failed++;
+      for (const note of j.review.warnings) console.warn('  REVIEW '+j.sizeKey+' #'+j.number+': '+note);
       console.log(`  ${ok ? 'ok ' : 'BAD'} ${path.relative(process.cwd(), j.png)}  ${s.w}x${s.h}  ${((Date.now() - t0) / 1000).toFixed(1)}s`);
     } catch (e) { failed++; console.error(`  FAIL ${path.basename(j.png)}: ${e.message}`); if (/timed out/.test(e.message)) throw e; }
   }
-  // Search-result preview from the first three 6.9" frames on disk (rendered now or earlier).
-  if (!failed && !has('--no-preview') && sizes.includes('iphone69')) {
-    const firsts = frames.slice(0, 3).map((fr, i) => path.join(OUT, 'iphone69', `${slug(fr, i)}.png`));
-    if (firsts.every(p => fs.existsSync(p))) {
+  if (!failed && !has('--no-preview')) {
+    const asset = p => p && path.relative(OUT, res(p));
+    const {name,subtitle,description,icon,searchTerm,action} = cfg.app || {};
+    const report = {
+      generator: 'storefront-screenshots',
+      label: cfg.label, locale: cfg.locale || 'en', direction,
+      app: {name,subtitle,description,icon:asset(icon),searchTerm,action},
+      sets: sizes.map(size => {
+        const play = size.startsWith('play');
+        const poster = cfg.app?.[play ? 'playPoster' : 'applePoster'];
+        const graphic = play ? cfg.app?.featureGraphic : undefined;
+        const cover = poster && pngSize(res(poster));
+        return {
+          size, poster:asset(poster), graphic:asset(graphic), coverWide:cover ? cover.w > cover.h : true,
+          frames:jobs.filter(j=>j.sizeKey===size).map(j=>({
+            src:path.relative(OUT,j.png), number:j.number, wide:j.W>j.H, ...j.review,
+          })),
+        };
+      }),
+    };
+    fs.writeFileSync(path.join(OUT,'review.json'), JSON.stringify(report,null,2));
+    writeReview(path.join(OUT,'review.html'), [OUT]);
+    console.log('  review '+path.join(OUT,'review.html'));
+    // Never mix frames from an earlier render into this comparison.
+    const firsts = jobs.filter(j=>j.sizeKey==='iphone69' && j.number<=3).map(j=>j.png);
+    if (firsts.length===Math.min(frames.length,3) && !cfg.app?.applePoster && report.locale==='en') {
       const html = path.join(OUT, 'src', 'search-preview.html');
       fs.writeFileSync(html, doc(searchHtml(firsts), 'search preview'));
       const png = path.join(OUT, 'search-preview.png');

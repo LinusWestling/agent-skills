@@ -1,4 +1,4 @@
 interface:
   display_name: "Storefront Screenshots"
-  short_description: "Research, compare and render store screenshot concepts"
-  default_prompt: "Use $storefront-screenshots to research competitors and reviews, then suggest three creative directions with 1–3 sample screenshots each and recommend one."
+  short_description: "Design and compare screenshots for qualified downloads"
+  default_prompt: "Use $storefront-screenshots to compare three screenshot directions for qualified downloads and recommend which to test first."

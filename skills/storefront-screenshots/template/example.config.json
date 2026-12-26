@@ -5,7 +5,8 @@
     "subtitle": "Pet health records",
     "icon": "icon.png",
     "searchTerm": "pet health records",
-    "iap": false
+    "iap": false,
+    "description": "Keep pet records together for upcoming appointments."
   },
   "brand": {
     "accent": "#1A7F70",
@@ -23,45 +24,27 @@
   "frames": [
     {
       "screenshot": "captures/pet-profile.light.png",
-      "headline": "One card for <em>vet visits</em>",
-      "sub": "Find allergies, vaccine dates and your pet’s chip number.",
-      "ground": "brand",
-      "tilt": "left",
-      "lift": {
-        "crop": [
-          50,
-          901,
-          1106,
-          1050
-        ],
-        "radius": 48,
-        "dx": 28,
-        "z": 110
+      "headline": "One card for vet visits",
+      "ground": "deep",
+      "preset": "detail",
+      "closeup": {
+        "y": 55,
+        "zoom": 1.08
       }
     },
     {
       "screenshot": "captures/health-report.light.png",
-      "headline": "Share a <em>health report</em>",
-      "sub": "Give the vet a copy of your pet’s history.",
-      "ground": "paper",
-      "tilt": "right"
+      "headline": "Share a health report",
+      "ground": "paper"
     },
     {
       "screenshot": "captures/home-records.light.png",
       "headline": "Track doses <em>at home</em>",
-      "sub": "See today’s medicines and mark each dose as given.",
-      "ground": "deep",
-      "tilt": "left",
-      "lift": {
-        "crop": [
-          50,
-          1510,
-          1106,
-          738
-        ],
-        "radius": 48,
-        "dx": 28
-      }
+      "ground": "night",
+      "preset": "depth"
     }
-  ]
+  ],
+  "label": "Outcome close-up",
+  "locale": "en",
+  "preset": "straight"
 }
