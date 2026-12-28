@@ -10,6 +10,7 @@ My favourite skills for AI coding agents, in the open [Agent Skills](https://age
 | [`app-audit-appstore`](skills/app-audit-appstore/SKILL.md) | Audit onboarding, retention, conversion, monetization, distribution and platform features using live Apple and Google guidance. Recommends a starting platform and how to split the review. |
 | [`storefront-screenshots`](skills/storefront-screenshots/SKILL.md) | Research competitors and reviews, compare three creative directions and render App Store and Google Play screenshots. |
 | [`responsive-ux`](skills/responsive-ux/SKILL.md) | Audit how an app responds to input. Compare interactive wireframes for motion and haptics, then implement only approved changes. [Try five examples](skills/responsive-ux/assets/studies.html). |
+| [`performance`](skills/performance/SKILL.md) | Trace bottlenecks, improve perceived speed and trim redundant tests and CI steps across languages and platforms. |
 
 ## Install
 
@@ -29,7 +30,11 @@ current project only. While this repository is private, you need git access to i
 
 ## Use
 
-Type `/dod`, `/delegate`, `/app-audit-appstore`, `/storefront-screenshots` or `/responsive-ux` in Claude Code. In other agents, ask for it by name: "Use the dod skill".
+Type `/dod`, `/delegate`, `/app-audit-appstore`, `/storefront-screenshots`, `/responsive-ux` or `/performance` in Claude Code. In other agents, ask for it by name: "Use the dod skill".
+
+Try `/performance audit` for a read-only review, `/performance quick-wins` for low-risk fixes,
+`/performance perceived` for responsiveness or `/performance optimize` to investigate and fix a bottleneck.
+For a focused cleanup, try `/performance quick-wins remove duplicate tests and CI steps`.
 
 ## Add a skill
 

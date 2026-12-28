@@ -1,0 +1,4 @@
+interface:
+  display_name: "Performance"
+  short_description: "Improve speed, responsiveness and CI time"
+  default_prompt: "Use $performance to audit this repository for bottlenecks and rank the most useful fixes."
