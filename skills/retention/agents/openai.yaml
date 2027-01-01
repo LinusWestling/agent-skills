@@ -1,4 +1,4 @@
 interface:
   display_name: "Retention"
-  short_description: "Find why people return to an app and what to test"
-  default_prompt: "Use $retention to study why people would choose this app again and recommend one experiment grounded in psychology."
+  short_description: "Audit repeat use and recommend the next action"
+  default_prompt: "Use $retention to audit why people choose this app again and recommend the most useful next action or observation."
