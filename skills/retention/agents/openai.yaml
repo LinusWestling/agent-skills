@@ -1,0 +1,4 @@
+interface:
+  display_name: "Retention"
+  short_description: "Find why people return to an app and what to test"
+  default_prompt: "Use $retention to study why people would choose this app again and recommend one experiment grounded in psychology."
